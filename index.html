@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>English Adventure</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --c1:#FF6B6B;--c2:#FF8E53;--c3:#FFC300;--c4:#4CAF50;--c5:#2196F3;--c6:#9C27B0;
+  --leaf:#10B981;--sky:#3B82F6;--sun:#F59E0B;--rose:#F43F5E;--grape:#8B5CF6;--coral:#F97316;
+  --dark:#1a1a2e;--mid:#6B7280;--light:#9CA3AF;
+}
+html,body{min-height:100%;font-family:'Nunito',sans-serif;overflow-x:hidden;}
+
+/* ======== PAGE SYSTEM ======== */
+.page{display:none;min-height:100vh;width:100%;}
+.page.on{display:block;}
+
+/* ======== PAGE 1: SPLASH (Power Sifir style) ======== */
+#pg-splash{
+  background:linear-gradient(145deg,#4A1D96 0%,#6D28D9 45%,#7C3AED 100%);
+  flex-direction:column;align-items:center;justify-content:center;
+  min-height:100vh;padding:40px 20px;position:relative;overflow:hidden;
+}
+#pg-splash.on{display:flex;}
+
+/* Big soft blobs */
+.splash-blob{position:absolute;border-radius:50%;pointer-events:none;z-index:0;}
+.splash-blob-1{width:360px;height:360px;background:rgba(255,255,255,.07);top:-120px;left:-120px;}
+.splash-blob-2{width:240px;height:240px;background:rgba(255,255,255,.06);bottom:-80px;right:-80px;}
+
+/* Confetti dots */
+.conf-dot{position:absolute;border-radius:50%;pointer-events:none;z-index:0;animation:conf-float 3s ease-in-out infinite;}
+@keyframes conf-float{0%,100%{transform:translateY(0) rotate(0deg);opacity:.8}50%{transform:translateY(-10px) rotate(180deg);opacity:1}}
+
+/* Ikon dalam gelembung putih */
+.splash-bubble{
+  width:100px;height:100px;background:#fff;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:52px;margin-bottom:18px;position:relative;z-index:1;
+  box-shadow:0 8px 32px rgba(0,0,0,.25),0 0 0 6px rgba(255,255,255,.15);
+  animation:bob 2.5s ease-in-out infinite;
+}
+
+/* Tajuk */
+.splash-title{
+  font-size:40px;font-weight:900;color:#fff;text-align:center;
+  line-height:1.1;margin-bottom:8px;position:relative;z-index:1;
+  text-shadow:0 2px 12px rgba(0,0,0,.2);
+}
+.splash-title span{color:#FDE68A;}
+
+/* Subtitle */
+.splash-sub{
+  font-size:14px;font-weight:700;color:rgba(255,255,255,.8);
+  text-align:center;margin-bottom:24px;position:relative;z-index:1;
+  letter-spacing:.3px;
+}
+
+/* Dots row */
+.splash-dot-row{display:flex;gap:8px;justify-content:center;margin-bottom:32px;position:relative;z-index:1;}
+.splash-dot-row span{
+  width:14px;height:14px;border-radius:50%;
+  animation:dot-pop 1.5s ease-in-out infinite;
+}
+@keyframes dot-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.splash-dot-row span:nth-child(1){background:#FF6B6B;animation-delay:0s;}
+.splash-dot-row span:nth-child(2){background:#FFD93D;animation-delay:.1s;}
+.splash-dot-row span:nth-child(3){background:#6BCB77;animation-delay:.2s;}
+.splash-dot-row span:nth-child(4){background:#4D96FF;animation-delay:.3s;}
+.splash-dot-row span:nth-child(5){background:#FF6B6B;animation-delay:.4s;}
+.splash-dot-row span:nth-child(6){background:#FFD93D;animation-delay:.5s;}
+
+/* CTA button */
+.btn-splash{
+  width:100%;max-width:320px;padding:18px 32px;
+  background:linear-gradient(180deg,#FFE44D 0%,#FFD93D 100%);
+  border:none;
+  color:#1a1a2e;font-size:20px;font-weight:900;font-family:'Nunito',sans-serif;
+  border-radius:50px;cursor:pointer;letter-spacing:.3px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  position:relative;z-index:1;
+  box-shadow:0 7px 0 #B8860B, 0 10px 24px rgba(0,0,0,.3);
+  transition:transform .1s, box-shadow .1s;
+}
+.btn-splash:hover{background:linear-gradient(180deg,#FFE866 0%,#FFE44D 100%);}
+.btn-splash:active{
+  transform:translateY(5px);
+  box-shadow:0 2px 0 #B8860B, 0 4px 10px rgba(0,0,0,.2);
+}
+.btn-splash .btn-arrow{
+  font-size:20px;font-weight:900;transition:transform .15s;
+}
+.btn-splash:hover .btn-arrow{transform:translateX(5px);}
+
+/* Tagline */
+.splash-tagline{
+  margin-top:18px;font-size:12px;color:rgba(255,255,255,.4);
+  font-weight:700;position:relative;z-index:1;letter-spacing:.5px;text-transform:uppercase;
+}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{transform:scale(0);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes fall{0%{transform:translateY(-10px) rotate(0);opacity:1}100%{transform:translateY(80px) rotate(360deg);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fade-up{animation:fadeUp .35s ease both;}
+.pop{animation:popIn .4s cubic-bezier(.36,.07,.19,.97) both;}
+
+/* ======== PAGE 2: LEVEL SELECT ======== */
+#pg-levels{
+  background:#FFF8FF;
+  background-image:radial-gradient(circle,#E9D5FF 1.5px,transparent 1.5px);
+  background-size:26px 26px;
+  min-height:100vh;padding:0 0 32px;
+}
+#pg-levels.on{display:block;}
+.levels-topbar{
+  background:linear-gradient(135deg,#6D28D9,#9333EA);
+  padding:16px 20px 20px;text-align:center;
+  border-bottom-left-radius:24px;border-bottom-right-radius:24px;
+  box-shadow:0 4px 16px rgba(109,40,217,.4);margin-bottom:20px;
+}
+.levels-topbar-title{font-size:22px;font-weight:900;color:#fff;margin-bottom:2px;}
+.levels-topbar-sub{font-size:13px;color:rgba(255,255,255,.85);font-weight:700;}
+.level-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:0 14px;max-width:480px;margin:0 auto;}
+.level-tile{
+  border-radius:20px;padding:16px 10px 14px;text-align:center;cursor:pointer;
+  transition:all .15s;position:relative;overflow:hidden;border:none;
+  box-shadow:0 6px 0 rgba(0,0,0,.18),0 8px 16px rgba(0,0,0,.12);
+}
+.level-tile:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18);}
+.level-tile .lv-icon{font-size:32px;display:block;margin-bottom:6px;}
+.level-tile .lv-name{font-size:14px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3);line-height:1.2;}
+.level-tile .lv-btn{
+  background:rgba(255,255,255,.28);border:none;border-radius:999px;
+  padding:5px 10px;margin-top:8px;font-size:10px;font-weight:900;
+  font-family:'Nunito',sans-serif;color:#fff;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;text-transform:uppercase;letter-spacing:.4px;
+}
+.level-tile .lv-best{font-size:10px;color:rgba(255,255,255,.85);font-weight:700;margin-top:4px;display:block;}
+.lv-done-badge{position:absolute;top:6px;right:6px;font-size:14px;}
+.tile-L1{background:linear-gradient(145deg,#F472B6,#DB2777);}
+.tile-L2{background:linear-gradient(145deg,#34D399,#059669);}
+.tile-L3{background:linear-gradient(145deg,#FBBF24,#D97706);}
+.tile-L4{background:linear-gradient(145deg,#60A5FA,#2563EB);}
+.tile-L5{background:linear-gradient(145deg,#A78BFA,#7C3AED);}
+.tile-L6{background:linear-gradient(145deg,#FB923C,#EA580C);}
+
+/* profile section */
+.profile-section{padding:14px;max-width:480px;margin:0 auto;}
+.profile-sec-title{font-size:12px;font-weight:900;color:#7C3AED;text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px;text-align:center;}
+.profile-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px;}
+.p-chip{
+  background:#fff;border:2px solid #E9D5FF;border-radius:50px;
+  padding:8px 14px;cursor:pointer;transition:all .15s;
+  display:flex;align-items:center;gap:6px;
+}
+.p-chip.sel{border-color:#7C3AED;background:#F5F3FF;}
+.p-chip .p-av{font-size:20px;}
+.p-chip .p-nm{font-size:13px;font-weight:800;color:var(--dark);}
+.p-chip .p-st{font-size:11px;color:var(--mid);}
+.p-chip .p-del{font-size:12px;color:#ccc;margin-left:4px;cursor:pointer;}
+.btn-new-p{
+  background:#fff;border:2px dashed #A855F7;border-radius:50px;
+  padding:8px 18px;font-size:13px;font-weight:800;color:#7C3AED;
+  cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s;
+}
+.btn-new-p:active{background:#F5F3FF;}
+.new-p-form{background:#fff;border-radius:16px;padding:14px;margin:8px 0;border:1.5px solid #E9D5FF;}
+.new-p-form input{
+  width:100%;padding:11px 14px;border:2px solid #E9D5FF;border-radius:10px;
+  font-size:14px;font-weight:700;font-family:'Nunito',sans-serif;outline:none;margin-bottom:10px;
+}
+.new-p-form input:focus{border-color:#7C3AED;}
+.av-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
+.av-item{font-size:24px;padding:4px 6px;border-radius:8px;border:2px solid transparent;cursor:pointer;}
+.av-item.sel{border-color:#7C3AED;background:#F5F3FF;}
+.form-btns{display:flex;gap:8px;}
+.form-btns button{
+  flex:1;padding:10px;font-size:13px;font-weight:800;font-family:'Nunito',sans-serif;
+  border:none;border-radius:10px;cursor:pointer;
+}
+
+/* leaderboard on levels page */
+.lb-section{padding:0 14px;max-width:480px;margin:14px auto 0;}
+.lb-box{background:#fff;border-radius:16px;padding:14px;border:1.5px solid #E9D5FF;}
+.lb-title{font-size:13px;font-weight:900;color:#7C3AED;margin-bottom:10px;text-align:center;}
+.lb-row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #F5F3FF;font-size:13px;}
+.lb-row:last-child{border-bottom:none;}
+.lb-rank{min-width:24px;font-size:14px;font-weight:900;text-align:center;}
+.lb-name{flex:1;font-weight:700;color:var(--dark);}
+.lb-sc{font-weight:800;color:#F59E0B;}
+
+/* ======== PAGE 3: QUIZ ======== */
+#pg-quiz{
+  background:#FFFBFF;
+  background-image:radial-gradient(circle,#F3E8FF 1.5px,transparent 1.5px);
+  background-size:22px 22px;
+  min-height:100vh;
+}
+#pg-quiz.on{display:block;}
+.quiz-topbar{
+  background:linear-gradient(135deg,#6D28D9,#9333EA);
+  padding:12px 16px 14px;display:flex;align-items:center;gap:10px;
+  box-shadow:0 4px 16px rgba(109,40,217,.35);
+}
+.qbar-profile{display:flex;align-items:center;gap:8px;}
+.qbar-avatar{font-size:20px;width:36px;height:36px;background:rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.qbar-name{font-size:13px;font-weight:900;color:#fff;}
+.qbar-stars{font-size:11px;color:rgba(255,255,255,.9);font-weight:700;}
+.qbar-lives{display:flex;gap:3px;font-size:18px;margin:0 auto;}
+.qbar-right{display:flex;align-items:center;gap:8px;}
+.qbar-exit{background:rgba(255,255,255,.2);border:none;color:#fff;font-size:12px;font-weight:800;font-family:'Nunito',sans-serif;padding:6px 10px;border-radius:8px;cursor:pointer;}
+
+.quiz-progress{padding:12px 16px 6px;max-width:520px;margin:0 auto;}
+.prog-meta{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#7C3AED;margin-bottom:6px;}
+.prog-track{height:12px;background:#E9D5FF;border-radius:999px;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.08);}
+.prog-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#FBBF24);transition:width .5s ease;}
+
+.quiz-body{padding:10px 14px 24px;max-width:520px;margin:0 auto;}
+.topic-badge{display:inline-block;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;padding:4px 12px;border-radius:999px;margin-bottom:10px;}
+.q-card{
+  background:#fff;border-radius:20px;padding:18px;margin-bottom:12px;
+  box-shadow:0 4px 0 #E9D5FF,0 6px 20px rgba(109,40,217,.1);
+  border:2px solid #F3E8FF;
+}
+.q-emoji{font-size:52px;text-align:center;display:block;margin:4px 0 12px;}
+.q-text{font-size:17px;font-weight:800;color:var(--dark);line-height:1.55;}
+.q-hint{font-size:12px;color:var(--mid);margin-top:6px;font-style:italic;}
+.q-sentence{font-size:16px;font-weight:800;color:var(--dark);line-height:1.9;margin-top:8px;}
+.blank-slot{
+  display:inline-block;border-bottom:3px solid #A855F7;min-width:80px;
+  height:28px;vertical-align:bottom;text-align:center;font-size:15px;
+  font-weight:900;color:#6D28D9;line-height:28px;padding:0 6px;margin:0 3px;
+}
+
+.choices{display:flex;flex-direction:column;gap:9px;}
+.choice-btn{
+  width:100%;text-align:left;padding:13px 15px;font-size:15px;font-weight:800;
+  font-family:'Nunito',sans-serif;border:2.5px solid #E9D5FF;border-radius:14px;
+  background:#fff;color:var(--dark);cursor:pointer;display:flex;align-items:center;
+  gap:10px;transition:all .15s;box-shadow:0 4px 0 #E9D5FF;
+}
+.choice-btn:hover:not(:disabled){border-color:#A855F7;background:#FAFAFF;box-shadow:0 4px 0 #C4B5FD;}
+.choice-btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #E9D5FF;}
+.choice-btn:disabled{cursor:default;}
+.choice-ltr{
+  min-width:30px;height:30px;border-radius:50%;background:#F5F3FF;color:#7C3AED;
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;
+}
+.choice-btn.correct{border-color:#10B981!important;background:#ECFDF5!important;box-shadow:0 4px 0 #6EE7B7!important;}
+.choice-btn.correct .choice-ltr{background:#10B981;color:#fff;}
+.choice-btn.wrong{border-color:#F43F5E!important;background:#FFF1F2!important;box-shadow:0 4px 0 #FECDD3!important;}
+.choice-btn.wrong .choice-ltr{background:#F43F5E;color:#fff;}
+.choice-btn.reveal{border-color:#10B981;background:#ECFDF5;opacity:.65;box-shadow:0 4px 0 #6EE7B7;}
+.choice-btn.reveal .choice-ltr{background:#10B981;color:#fff;}
+
+.blank-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;}
+.blank-chip{
+  padding:9px 16px;border-radius:999px;border:2.5px solid #E9D5FF;
+  font-size:14px;font-weight:800;font-family:'Nunito',sans-serif;
+  background:#fff;color:var(--dark);cursor:pointer;transition:all .15s;
+  box-shadow:0 3px 0 #E9D5FF;
+}
+.blank-chip:hover{border-color:#A855F7;box-shadow:0 3px 0 #C4B5FD;}
+.blank-chip:active{transform:translateY(2px);box-shadow:0 1px 0 #E9D5FF;}
+.blank-chip.used{opacity:.3;pointer-events:none;}
+.blank-chip.chip-ok{background:#ECFDF5;border-color:#10B981;color:#065F46;box-shadow:0 3px 0 #6EE7B7;}
+.blank-chip.chip-err{background:#FFF1F2;border-color:#F43F5E;color:#9F1239;box-shadow:0 3px 0 #FECDD3;}
+
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.match-col-lbl{font-size:10px;font-weight:900;text-transform:uppercase;color:var(--light);text-align:center;margin-bottom:6px;letter-spacing:.5px;}
+.match-item{
+  padding:11px 8px;border-radius:12px;border:2.5px solid #E9D5FF;
+  font-size:13px;font-weight:800;text-align:center;cursor:pointer;
+  background:#fff;transition:all .15s;min-height:46px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 3px 0 #E9D5FF;
+}
+.match-item:active:not(.m-ok):not(.m-err){transform:translateY(2px);box-shadow:0 1px 0 #E9D5FF;}
+.match-item.m-sel{border-color:#A855F7;background:#F5F3FF;color:#6D28D9;box-shadow:0 3px 0 #C4B5FD;}
+.match-item.m-ok{border-color:#10B981;background:#ECFDF5;color:#065F46;cursor:default;box-shadow:0 3px 0 #6EE7B7;}
+.match-item.m-err{border-color:#F43F5E;background:#FFF1F2;color:#9F1239;box-shadow:0 3px 0 #FECDD3;}
+
+.reorder-zone{
+  min-height:54px;border:2.5px dashed #C4B5FD;border-radius:14px;
+  padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  margin-bottom:10px;background:#F5F3FF;transition:all .2s;
+}
+.reorder-zone.has-w{background:#fff;border-color:#E9D5FF;}
+.word-tile{
+  padding:7px 13px;border-radius:999px;border:2px solid #A855F7;
+  background:#fff;color:#6D28D9;font-size:13px;font-weight:800;
+  font-family:'Nunito',sans-serif;cursor:pointer;transition:all .15s;
+  box-shadow:0 3px 0 #C4B5FD;
+}
+.word-tile:active{transform:translateY(2px);box-shadow:0 1px 0 #C4B5FD;}
+.word-tile.placed{background:#F5F3FF;}
+.word-bank{display:flex;flex-wrap:wrap;gap:7px;}
+.word-bank-lbl{font-size:11px;font-weight:800;color:var(--mid);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+
+/* feedback */
+.fb-card{
+  background:#fff;border-radius:20px;padding:18px;text-align:center;
+  box-shadow:0 4px 0 #E9D5FF,0 6px 20px rgba(109,40,217,.1);
+  border:2px solid #F3E8FF;margin-top:10px;
+}
+.fb-icon{font-size:52px;display:block;margin-bottom:8px;}
+.fb-title{font-size:18px;font-weight:900;margin-bottom:4px;}
+.fb-tip{font-size:13px;color:var(--mid);line-height:1.55;margin-bottom:14px;}
+.btn-next{
+  width:100%;padding:15px;font-size:16px;font-weight:900;font-family:'Nunito',sans-serif;
+  border:none;border-radius:14px;cursor:pointer;color:#1a1a2e;
+  background:linear-gradient(180deg,#FFE44D 0%,#FFD93D 100%);
+  box-shadow:0 5px 0 #B8860B;transition:all .15s;
+}
+.btn-next:active{transform:translateY(4px);box-shadow:0 1px 0 #B8860B;}
+
+/* ======== PAGE 4: RESULT ======== */
+#pg-result{
+  background:#FFF8FF;
+  background-image:radial-gradient(circle,#E9D5FF 1.5px,transparent 1.5px);
+  background-size:26px 26px;
+  min-height:100vh;padding:16px 14px 40px;flex-direction:column;align-items:center;
+}
+#pg-result.on{display:flex;}
+.confetti-layer{position:relative;overflow:hidden;height:60px;width:100%;max-width:480px;margin-bottom:-10px;}
+.cp{position:absolute;width:9px;height:9px;border-radius:2px;animation:fall 1s ease forwards;}
+.cert-wrap{
+  background:#fff;border-radius:24px;padding:22px 18px;text-align:center;
+  width:100%;max-width:480px;margin-bottom:12px;
+  border:3px dashed #C4B5FD;box-shadow:0 6px 0 #E9D5FF,0 8px 24px rgba(109,40,217,.12);
+}
+.cert-ribbon{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;padding:4px 14px;border-radius:999px;display:inline-block;margin-bottom:10px;background:#F5F3FF;color:#6D28D9;}
+.cert-trophy{font-size:56px;margin:4px 0 8px;}
+.cert-name{font-size:22px;font-weight:900;color:#6D28D9;margin:2px 0;}
+.cert-level{font-size:13px;color:var(--mid);margin-bottom:14px;}
+.score-boxes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;}
+.score-box{background:#F5F3FF;border-radius:12px;padding:10px 6px;text-align:center;}
+.score-big{font-size:22px;font-weight:900;}
+.score-lbl{font-size:10px;color:var(--mid);font-weight:700;margin-top:1px;}
+.grade-pill{font-size:22px;font-weight:900;padding:8px 24px;border-radius:999px;display:inline-block;margin:6px 0;}
+.star-track{font-size:20px;letter-spacing:4px;margin:4px 0;}
+.cert-msg{font-size:13px;color:var(--mid);font-style:italic;line-height:1.5;margin-top:6px;}
+.res-btn-primary{
+  width:100%;max-width:480px;padding:15px;font-size:16px;font-weight:900;
+  font-family:'Nunito',sans-serif;border:none;border-radius:14px;cursor:pointer;color:#1a1a2e;
+  background:linear-gradient(180deg,#FFE44D 0%,#FFD93D 100%);
+  box-shadow:0 5px 0 #B8860B;margin-bottom:10px;transition:all .15s;
+}
+.res-btn-primary:active{transform:translateY(4px);box-shadow:0 1px 0 #B8860B;}
+.res-btn-outline{
+  width:100%;max-width:480px;padding:13px;font-size:15px;font-weight:800;
+  font-family:'Nunito',sans-serif;border:2.5px solid #A855F7;border-radius:14px;
+  background:#fff;color:#6D28D9;cursor:pointer;margin-bottom:10px;transition:all .15s;
+  box-shadow:0 3px 0 #E9D5FF;
+}
+.res-btn-outline:active{background:#F5F3FF;transform:translateY(2px);box-shadow:0 1px 0 #E9D5FF;}
+
+/* badge wall */
+.badge-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;}
+.badge-item{text-align:center;padding:9px 4px;border-radius:12px;border:1.5px solid #E9D5FF;background:#fff;}
+.badge-icon{font-size:26px;display:block;margin-bottom:3px;}
+.badge-name{font-size:9px;font-weight:800;color:var(--mid);line-height:1.2;}
+.badge-item.earned{border-color:#FFC300;background:#fffbeb;}
+.badge-item.earned .badge-name{color:#92400E;}
+.badge-item.locked-b{opacity:.3;}
+
+/* toast */
+.toast-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:9999;pointer-events:none;}
+.toast{background:#1a1a2e;color:#fff;padding:11px 20px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transition:opacity .3s;white-space:nowrap;}
+.toast.show{opacity:1;}
+/* exit modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:8888;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.modal-box{background:#fff;border-radius:20px;padding:24px 20px;text-align:center;max-width:300px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,.2);}
+.modal-icon{font-size:40px;margin-bottom:10px;}
+.modal-title{font-size:17px;font-weight:900;color:var(--dark);margin-bottom:6px;}
+.modal-desc{font-size:13px;color:var(--mid);line-height:1.5;margin-bottom:18px;}
+.modal-btns{display:flex;flex-direction:column;gap:8px;}
+.modal-btn-danger{padding:13px;font-size:15px;font-weight:800;font-family:'Nunito',sans-serif;border:none;border-radius:12px;background:#FF6B6B;color:#fff;cursor:pointer;box-shadow:0 3px 0 #c94a2a;}
+.modal-btn-danger:active{transform:translateY(2px);box-shadow:0 1px 0 #c94a2a;}
+.modal-btn-cancel{padding:12px;font-size:14px;font-weight:800;font-family:'Nunito',sans-serif;border:2px solid #E5E7EB;border-radius:12px;background:#fff;color:var(--mid);cursor:pointer;}
+.modal-btn-cancel:active{background:#f3f4f6;}
+
+/* misc */
+.sec-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--mid);margin-bottom:8px;}
+.empty-state{text-align:center;padding:16px;color:var(--light);font-size:13px;font-weight:700;}
+</style>
+</head>
+<body>
+
+<div class="toast-wrap"><div class="toast" id="toast"></div></div>
+
+<!-- EXIT MODAL -->
+<div class="modal-overlay" id="exit-modal">
+  <div class="modal-box">
+    <div class="modal-icon">🚪</div>
+    <div class="modal-title">Leave the quiz?</div>
+    <div class="modal-desc">Your progress for this session will not be saved.</div>
+    <div class="modal-btns">
+      <button class="modal-btn-danger" onclick="doExit()">Yes, Leave</button>
+      <button class="modal-btn-cancel" onclick="closeModal()">Keep Playing</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================ -->
+<!-- PAGE 1: SPLASH — Concept A: Purple Galaxy       -->
+<!-- ================================================ -->
+<div class="page on" id="pg-splash">
+
+  <!-- Soft blobs -->
+  <div class="splash-blob splash-blob-1"></div>
+  <div class="splash-blob splash-blob-2"></div>
+
+  <!-- Scattered confetti dots -->
+  <div class="conf-dot" style="width:10px;height:10px;background:#FF6B6B;top:10%;left:8%;animation-delay:0s;"></div>
+  <div class="conf-dot" style="width:8px;height:8px;background:#FFD93D;top:16%;right:10%;animation-delay:.5s;"></div>
+  <div class="conf-dot" style="width:6px;height:6px;background:#6BCB77;top:30%;left:5%;animation-delay:1s;"></div>
+  <div class="conf-dot" style="width:10px;height:10px;background:#4D96FF;top:25%;right:7%;animation-delay:.3s;"></div>
+  <div class="conf-dot" style="width:8px;height:8px;background:#FFD93D;bottom:30%;left:6%;animation-delay:.8s;"></div>
+  <div class="conf-dot" style="width:6px;height:6px;background:#FF6B6B;bottom:22%;right:8%;animation-delay:1.3s;"></div>
+  <div class="conf-dot" style="width:12px;height:12px;background:#6BCB77;bottom:38%;right:5%;animation-delay:.2s;"></div>
+  <div class="conf-dot" style="width:7px;height:7px;background:#4D96FF;top:45%;left:4%;animation-delay:1.6s;"></div>
+
+  <!-- Icon in white bubble -->
+  <div class="splash-bubble">🦉</div>
+
+  <!-- Title -->
+  <h1 class="splash-title">English<br><span>Adventure</span></h1>
+  <p class="splash-sub">Fun English Learning · Ages 7–12</p>
+
+  <!-- Animated colour dots -->
+  <div class="splash-dot-row">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- CTA button -->
+  <button class="btn-splash" onclick="goLevels()">
+    Let's Go! &nbsp;<span class="btn-arrow">→</span>
+  </button>
+
+  <p class="splash-tagline">6 levels · 180 questions · badges & certificates</p>
+  <p style="margin-top:10px;font-size:11px;color:rgba(255,255,255,.3);font-weight:600;position:relative;z-index:1;letter-spacing:.3px;">© 2026 English Adventure. All rights reserved.</p>
+
+</div>
+
+<!-- ================================================ -->
+<!-- PAGE 2: LEVEL SELECT                             -->
+<!-- ================================================ -->
+<div class="page" id="pg-levels">
+
+  <div class="levels-topbar">
+    <div style="display:flex;align-items:center;justify-content:space-between;width:100%;">
+      <button onclick="showPage('pg-splash')" style="background:rgba(255,255,255,.25);border:none;color:#fff;font-size:13px;font-weight:800;font-family:'Nunito',sans-serif;padding:6px 12px;border-radius:10px;cursor:pointer;">← Back</button>
+      <div style="text-align:center;">
+        <div class="levels-topbar-title">🦉 English Adventure</div>
+        <div class="levels-topbar-sub">Choose your level and start playing!</div>
+      </div>
+      <div style="width:72px;"></div>
+    </div>
+  </div>
+
+  <!-- Profile -->
+  <div class="profile-section">
+    <div class="profile-sec-title">👤 Players</div>
+    <div class="profile-row" id="profile-row"></div>
+    <div style="text-align:center;">
+      <button class="btn-new-p" id="btn-new-p" onclick="openNewP()">＋ New Player</button>
+    </div>
+    <div id="new-p-form" style="display:none;" class="new-p-form fade-up">
+      <input type="text" id="inp-name" placeholder="Your name, e.g. Aisha" maxlength="20"/>
+      <p style="font-size:12px;font-weight:700;color:var(--mid);margin-bottom:6px;">Pick your avatar:</p>
+      <div class="av-row" id="av-row"></div>
+      <div class="form-btns">
+        <button style="background:#7C3AED;color:#fff;" onclick="saveProfile()">Save</button>
+        <button style="background:#f3f4f6;color:var(--dark);" onclick="cancelNewP()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level grid -->
+  <div class="level-grid" id="level-grid"></div>
+
+  <!-- Leaderboard -->
+  <div class="lb-section">
+    <div class="lb-box">
+      <div class="lb-title">🏆 Top Scores</div>
+      <div id="lb-levels"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================================================ -->
+<!-- PAGE 3: QUIZ                                     -->
+<!-- ================================================ -->
+<div class="page" id="pg-quiz">
+
+  <div class="quiz-topbar">
+    <div class="qbar-profile">
+      <div class="qbar-avatar" id="qbar-av">🦊</div>
+      <div>
+        <div class="qbar-name" id="qbar-name">—</div>
+        <div class="qbar-stars" id="qbar-stars">⭐ 0</div>
+      </div>
+    </div>
+    <div class="qbar-lives" id="qbar-lives"></div>
+    <div class="qbar-right">
+      <button class="qbar-exit" onclick="confirmExit()">🚪 Exit</button>
+    </div>
+  </div>
+
+  <div class="quiz-progress">
+    <div class="prog-meta">
+      <span id="q-label">Question 1 / 30</span>
+      <span id="q-topic-lbl">—</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%;"></div></div>
+  </div>
+
+  <div class="quiz-body">
+    <span class="topic-badge" id="topic-badge"></span>
+    <div class="q-card fade-up" id="q-card">
+      <span class="q-emoji" id="q-emoji" style="display:none;"></span>
+      <p class="q-text" id="q-text"></p>
+      <p class="q-hint" id="q-hint" style="display:none;"></p>
+      <div class="q-sentence" id="q-sentence" style="display:none;"></div>
+    </div>
+
+    <div id="q-choices" class="choices"></div>
+    <div id="q-blank-opts" class="blank-opts" style="display:none;"></div>
+    <div id="q-match" style="display:none;"></div>
+    <div id="q-reorder" style="display:none;"></div>
+
+    <div class="fb-card fade-up" id="fb-card" style="display:none;">
+      <span class="fb-icon pop" id="fb-icon"></span>
+      <p class="fb-title" id="fb-title"></p>
+      <p class="fb-tip" id="fb-tip"></p>
+      <button class="btn-next" id="btn-next" onclick="nextQ()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================ -->
+<!-- PAGE 4: RESULT                                   -->
+<!-- ================================================ -->
+<div class="page" id="pg-result">
+  <div class="confetti-layer" id="confetti-layer"></div>
+
+  <div class="cert-wrap fade-up">
+    <span class="cert-ribbon">Certificate of Achievement</span>
+    <div class="cert-trophy" id="res-trophy">🏆</div>
+    <p style="font-size:13px;color:var(--mid);">Awarded to</p>
+    <p class="cert-name" id="res-name">—</p>
+    <p class="cert-level" id="res-level">—</p>
+    <div class="score-boxes">
+      <div class="score-box"><div class="score-big" id="res-score" style="color:#6D28D9;">—</div><div class="score-lbl">score</div></div>
+      <div class="score-box"><div class="score-big" id="res-stars-n" style="color:#F59E0B;">—</div><div class="score-lbl">stars</div></div>
+      <div class="score-box"><div class="score-big" id="res-pct" style="color:#10B981;">—</div><div class="score-lbl">correct</div></div>
+    </div>
+    <div class="grade-pill" id="res-grade">—</div>
+    <div class="star-track" id="res-star-track"></div>
+    <p class="cert-msg" id="res-msg">—</p>
+  </div>
+
+  <div id="new-badges-wrap" style="display:none;width:100%;max-width:480px;margin-bottom:12px;">
+    <div class="sec-lbl" style="text-align:center;">🎉 New Badges Earned!</div>
+    <div class="badge-wall" id="new-badges-list"></div>
+  </div>
+
+  <div style="background:#fff;border-radius:16px;padding:14px;width:100%;max-width:480px;margin-bottom:12px;border:1.5px solid #E9D5FF;">
+    <div class="lb-title" style="font-size:13px;font-weight:900;color:#7C3AED;margin-bottom:10px;text-align:center;">🏆 Leaderboard</div>
+    <div id="lb-result"></div>
+  </div>
+
+  <button class="res-btn-primary" onclick="retryLevel()">↺ Try Again</button>
+  <button class="res-btn-outline" onclick="goLevels()">📚 Choose Another Level</button>
+  <button class="res-btn-outline" onclick="showPage('pg-splash')" style="border-color:#7C3AED;color:#4C1D95;">🏠 Home</button>
+</div>
+
+<script>
+// ============================================================
+// QUESTION BANK — 6 LEVELS × 30 QUESTIONS EACH
+// ============================================================
+var LEVELS_DATA = [
+  {id:'L1',name:'Starter',age:'Umur 7–8',icon:'🐣',tileClass:'tile-L1',color:'#DB2777',colorD:'#831843',
+   desc:'Alphabet, colours & animals',topics:['Alphabet','Colours','Animals','Numbers','My Body']},
+  {id:'L2',name:'Explorer',age:'Umur 8–9',icon:'🐛',tileClass:'tile-L2',color:'#059669',colorD:'#064E3B',
+   desc:'Words, opposites & sentences',topics:['Vocabulary','Opposites','Sentences','Food','Family']},
+  {id:'L3',name:'Adventurer',age:'Umur 9–10',icon:'🦋',tileClass:'tile-L3',color:'#D97706',colorD:'#78350F',
+   desc:'Grammar & reading',topics:['Grammar','Present Tense','Past Tense','Reading','Spelling']},
+  {id:'L4',name:'Champion',age:'Umur 10–11',icon:'🦅',tileClass:'tile-L4',color:'#2563EB',colorD:'#1E3A8A',
+   desc:'Complex grammar & vocabulary',topics:['Adjectives','Comparatives','Questions','Vocab Plus','Comprehension']},
+  {id:'L5',name:'Master',age:'Umur 11–12',icon:'🦁',tileClass:'tile-L5',color:'#7C3AED',colorD:'#4C1D95',
+   desc:'Advanced English',topics:['Idioms','Passive Voice','Reported Speech','Advanced','Essay']},
+  {id:'L6',name:'Legend',age:'Umur 12+',icon:'👑',tileClass:'tile-L6',color:'#EA580C',colorD:'#7C2D12',
+   desc:'Expert English mastery',topics:['Debate','Critical Reading','Advanced Grammar','Literature','Creative Writing']}
+];
+
+var QUESTIONS = {
+L1:[
+  {type:'mc',topic:'Alphabet',img:'🍎',text:'Which letter does "Apple" start with?',opts:['A','B','C','D'],ans:0,tip:'"Apple" starts with A! A is for Apple, Ant, and Alligator.'},
+  {type:'mc',topic:'Alphabet',img:'🐘',text:'Which letter does "Elephant" start with?',opts:['A','B','E','F'],ans:2,tip:'Elephant starts with E! E is for Egg, Ear, and Elephant.'},
+  {type:'mc',topic:'Alphabet',img:'🦁',text:'Which letter does "Lion" start with?',opts:['K','L','M','N'],ans:1,tip:'Lion starts with L! L is for Leaf, Lemon, and Lion.'},
+  {type:'mc',topic:'Alphabet',img:'🐧',text:'Which letter does "Penguin" start with?',opts:['O','P','Q','R'],ans:1,tip:'Penguin starts with P! P is for Pink, Purple, and Penguin.'},
+  {type:'mc',topic:'Alphabet',img:'🦒',text:'What letter does "Giraffe" start with?',opts:['F','G','H','I'],ans:1,tip:'Giraffe starts with G! G is for Green, Grapes, and Giraffe.'},
+  {type:'mc',topic:'Colours',img:'🌞',text:'What colour is the sun?',opts:['Blue','Yellow','Green','Red'],ans:1,tip:'The sun is yellow and bright! It gives us warmth and light.'},
+  {type:'mc',topic:'Colours',img:'🍅',text:'What colour is a tomato?',opts:['Yellow','Green','Red','Blue'],ans:2,tip:'A tomato is red! Strawberries and cherries are also red.'},
+  {type:'mc',topic:'Colours',img:'🌊',text:'What colour is the sea?',opts:['Pink','Blue','Orange','White'],ans:1,tip:'The sea is blue! The sky is also blue.'},
+  {type:'fill',topic:'Colours',text:'Fill in the blank:',sentence:'Grass is ___ in colour.',img:'🌿',opts:['green','red','blue','yellow'],ans:'green',tip:'Grass is green! Leaves and frogs are also green.'},
+  {type:'mc',topic:'Colours',img:'🍇',text:'What colour are grapes?',opts:['Orange','Red','Purple','Pink'],ans:2,tip:'Grapes are purple! Eggplants and lavender are also purple.'},
+  {type:'mc',topic:'Animals',img:'🐱',text:'What sound does a cat make?',opts:['Moo','Woof','Meow','Oink'],ans:2,tip:'Cats say MEOW! Dogs say Woof, Cows say Moo.'},
+  {type:'mc',topic:'Animals',img:'🐄',text:'Which animal gives us milk?',opts:['Lion','Fish','Cow','Eagle'],ans:2,tip:'Cows give us milk! Moo!'},
+  {type:'mc',topic:'Animals',img:'🐟',text:'Where do fish live?',opts:['In trees','In water','Under rocks','In the sky'],ans:1,tip:'Fish live in water — in rivers, lakes, and the sea!'},
+  {type:'fill',topic:'Animals',text:'Fill in the blank:',sentence:'A ___ has a very long neck.',img:'🦒',opts:['giraffe','elephant','lion','fish'],ans:'giraffe',tip:'A giraffe has a very long neck to reach leaves on tall trees!'},
+  {type:'match',topic:'Animals',text:'Match the animal to the sound it makes!',pairs:[['Cat','Meow'],['Dog','Woof'],['Cow','Moo'],['Duck','Quack']],tip:'Every animal has its own special sound!'},
+  {type:'mc',topic:'Numbers',img:'🍭',text:'How many fingers do you have on ONE hand?',opts:['3','4','5','6'],ans:2,tip:'We have 5 fingers on each hand. Both hands = 10 fingers!'},
+  {type:'mc',topic:'Numbers',img:'🌈',text:'How many colours are in a rainbow?',opts:['5','6','7','8'],ans:2,tip:'A rainbow has 7 colours: Red, Orange, Yellow, Green, Blue, Indigo, Violet!'},
+  {type:'fill',topic:'Numbers',text:'Fill in the blank:',sentence:'Two plus two equals ___.',img:'',opts:['3','4','5','6'],ans:'4',tip:'2 + 2 = 4. Addition is putting numbers together!'},
+  {type:'mc',topic:'Numbers',img:'',text:'What comes after the number 9?',opts:['8','10','11','12'],ans:1,tip:'9, 10! We count from 1 to 10 first when learning numbers.'},
+  {type:'match',topic:'Numbers',text:'Match the number to the word!',pairs:[['1','One'],['2','Two'],['5','Five'],['10','Ten']],tip:'Learning numbers in words helps us read and write them!'},
+  {type:'mc',topic:'My Body',img:'👁️',text:'What do we use to SEE?',opts:['Ears','Nose','Eyes','Mouth'],ans:2,tip:'We use our EYES to see! Without eyes, we cannot see colours and shapes.'},
+  {type:'mc',topic:'My Body',img:'👂',text:'What do we use to HEAR?',opts:['Eyes','Ears','Nose','Hands'],ans:1,tip:'We use our EARS to hear music, voices, and sounds around us!'},
+  {type:'mc',topic:'My Body',img:'👃',text:'What do we use to SMELL?',opts:['Eyes','Mouth','Nose','Feet'],ans:2,tip:'We use our NOSE to smell flowers, food, and other things!'},
+  {type:'fill',topic:'My Body',text:'Fill in the blank:',sentence:'We use our ___ to walk and run.',img:'🦶',opts:['hands','eyes','feet','ears'],ans:'feet',tip:'Our feet help us walk, run, jump, and dance!'},
+  {type:'match',topic:'My Body',text:'Match the body part to what it does!',pairs:[['Eyes','See'],['Ears','Hear'],['Nose','Smell'],['Hands','Touch']],tip:'Every part of our body has a special job!'},
+  {type:'mc',topic:'Colours',img:'🍊',text:'What colour is an orange?',opts:['Yellow','Orange','Red','Green'],ans:1,tip:'An orange is orange! The fruit and the colour share the same name.'},
+  {type:'mc',topic:'Alphabet',img:'🦋',text:'What letter does "Butterfly" start with?',opts:['A','B','C','D'],ans:1,tip:'Butterfly starts with B! B is for Ball, Bear, and Butterfly.'},
+  {type:'mc',topic:'Animals',img:'🐘',text:'Which is the largest land animal?',opts:['Lion','Giraffe','Elephant','Horse'],ans:2,tip:'The elephant is the largest land animal! They can weigh up to 6,000 kg!'},
+  {type:'fill',topic:'Numbers',text:'Fill in the blank:',sentence:'There are ___ days in a week.',img:'📅',opts:['5','6','7','8'],ans:'7',tip:'There are 7 days in a week: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday!'},
+  {type:'mc',topic:'My Body',img:'❤️',text:'What pumps blood around our body?',opts:['Lungs','Brain','Heart','Stomach'],ans:2,tip:'Our HEART pumps blood around the body. It beats about 100,000 times a day!'}
+],
+
+L2:[
+  {type:'mc',topic:'Vocabulary',img:'🛏️',text:'What is the room where you sleep?',opts:['Kitchen','Bedroom','Bathroom','Garden'],ans:1,tip:'A bedroom is where we sleep and rest at night!'},
+  {type:'mc',topic:'Vocabulary',img:'✏️',text:'What do we use to WRITE?',opts:['Fork','Spoon','Pencil','Ruler'],ans:2,tip:'We use a pencil or pen to write and draw!'},
+  {type:'mc',topic:'Vocabulary',img:'📚',text:'Where do we borrow books?',opts:['Hospital','Library','Restaurant','School'],ans:1,tip:'A library is where we borrow and read books — always be quiet there!'},
+  {type:'mc',topic:'Vocabulary',img:'🌧️',text:'What do we use when it rains?',opts:['Sunglasses','Umbrella','Scarf','Gloves'],ans:1,tip:'An umbrella keeps us dry when it rains!'},
+  {type:'fill',topic:'Vocabulary',text:'Fill in the blank:',sentence:'We cook food in the ___.',img:'🍳',opts:['bedroom','bathroom','kitchen','garden'],ans:'kitchen',tip:'The kitchen is where we cook and prepare food!'},
+  {type:'mc',topic:'Opposites',img:'',text:'What is the OPPOSITE of "big"?',opts:['Large','Huge','Small','Wide'],ans:2,tip:'"Big" and "small" are opposites! Big things take up a lot of space.'},
+  {type:'mc',topic:'Opposites',img:'',text:'What is the OPPOSITE of "hot"?',opts:['Warm','Cool','Cold','Chilly'],ans:2,tip:'"Hot" and "cold" are opposites! Fire is hot, ice is cold.'},
+  {type:'mc',topic:'Opposites',img:'',text:'What is the OPPOSITE of "day"?',opts:['Morning','Evening','Night','Noon'],ans:2,tip:'"Day" and "night" are opposites! Sun shines during day, moon at night.'},
+  {type:'fill',topic:'Opposites',text:'Fill in the blank:',sentence:'The opposite of "happy" is ___.',img:'😢',opts:['glad','joyful','sad','excited'],ans:'sad',tip:'"Happy" and "sad" are opposites! When we cry, we feel sad.'},
+  {type:'match',topic:'Opposites',text:'Match the opposites!',pairs:[['Fast','Slow'],['Big','Small'],['Hot','Cold'],['Day','Night']],tip:'Opposites are words that mean the complete opposite of each other!'},
+  {type:'fill',topic:'Sentences',text:'Choose the correct word:',sentence:'The dog ___ in the garden.',img:'🐕',opts:['runs','run','running','ran'],ans:'runs',tip:'We use "runs" with he/she/it. The dog (it) RUNS every day!'},
+  {type:'mc',topic:'Sentences',img:'',text:'Which sentence is CORRECT?',opts:['I am going school.','I going to school.','I am going to school.','Am I going school.'],ans:2,tip:'"I am going to school." — we need "am" and "to" in the sentence!'},
+  {type:'mc',topic:'Sentences',img:'',text:'Which sentence asks a QUESTION?',opts:['She likes cats.','Close the door.','What is your name?','The bird is blue.'],ans:2,tip:'A question ends with a question mark (?). "What is your name?"'},
+  {type:'reorder',topic:'Sentences',text:'Arrange these words into a correct sentence:',words:['the','cat','on','sits','the','mat'],ans:'the cat sits on the mat',tip:'"The cat sits on the mat" — subject (cat) + verb (sits) + place!'},
+  {type:'fill',topic:'Sentences',text:'Fill in the blank:',sentence:'She ___ her homework every day.',img:'📝',opts:['do','does','doing','done'],ans:'does',tip:'Use "does" with he/she/it. She DOES her homework every day!'},
+  {type:'mc',topic:'Food',img:'🍎',text:'Which of these is a FRUIT?',opts:['Carrot','Potato','Apple','Onion'],ans:2,tip:'Apple is a fruit! Carrot, potato, and onion are vegetables.'},
+  {type:'mc',topic:'Food',img:'🥦',text:'Which of these is a VEGETABLE?',opts:['Mango','Broccoli','Orange','Banana'],ans:1,tip:'Broccoli is a vegetable! It is green and very healthy for us.'},
+  {type:'fill',topic:'Food',text:'Fill in the blank:',sentence:'I drink ___ to quench my thirst.',img:'💧',opts:['water','fire','sand','milk'],ans:'water',tip:'Water keeps us healthy and hydrated! We should drink 8 glasses a day.'},
+  {type:'mc',topic:'Food',img:'🍞',text:'Which food gives us ENERGY?',opts:['Salt','Sugar','Bread','Pepper'],ans:2,tip:'Bread gives us carbohydrates which provides energy for our body!'},
+  {type:'match',topic:'Food',text:'Match the food to its category!',pairs:[['Apple','Fruit'],['Carrot','Vegetable'],['Milk','Drink'],['Rice','Grain']],tip:'Food can be sorted into groups: fruits, vegetables, grains, protein, and drinks!'},
+  {type:'mc',topic:'Family',img:'👨‍👩‍👧‍👦',text:'What do we call our mother\'s mother?',opts:['Aunt','Sister','Grandmother','Cousin'],ans:2,tip:'Our mother\'s mother is our grandmother — or Grandma/Granny for short!'},
+  {type:'mc',topic:'Family',img:'',text:'What do we call our father\'s brother?',opts:['Uncle','Cousin','Nephew','Brother'],ans:0,tip:'Our father\'s brother is our uncle! And his children are our cousins.'},
+  {type:'fill',topic:'Family',text:'Fill in the blank:',sentence:'My ___ and sister are my siblings.',img:'👫',opts:['friend','teacher','brother','cousin'],ans:'brother',tip:'Siblings are brothers and sisters who share the same parents!'},
+  {type:'match',topic:'Family',text:'Match the family member!',pairs:[['Mother','Mum'],['Father','Dad'],['Brother','Sibling'],['Grandmother','Grandma']],tip:'Families use special names — Mum, Dad, Grandma, Grandpa!'},
+  {type:'mc',topic:'Family',img:'',text:'Which word means BOTH brother and sister?',opts:['Cousin','Sibling','Relative','Twin'],ans:1,tip:'"Sibling" means brother or sister. You can say "my siblings" to mean your brothers AND sisters!'},
+  {type:'mc',topic:'Vocabulary',img:'🏥',text:'Who works at a hospital?',opts:['Chef','Doctor','Teacher','Pilot'],ans:1,tip:'Doctors and nurses work at hospitals to help sick people get better!'},
+  {type:'mc',topic:'Sentences',img:'',text:'Choose the correct sentence:',opts:['He have a cat.','He has a cat.','He having a cat.','He had a cat today.'],ans:1,tip:'Use "has" with he/she/it. He HAS a cat. Simple present tense!'},
+  {type:'fill',topic:'Food',text:'Fill in the blank:',sentence:'We eat ___ for breakfast in the morning.',img:'🥣',opts:['soup','cereal','dinner','lunch'],ans:'cereal',tip:'Breakfast is our first meal of the day. Cereal, eggs, and toast are common breakfast foods!'},
+  {type:'mc',topic:'Opposites',img:'',text:'What is the OPPOSITE of "old"?',opts:['Ancient','Aged','Young','Senior'],ans:2,tip:'"Old" and "young" are opposites! A baby is young, a grandparent is old.'},
+  {type:'reorder',topic:'Sentences',text:'Build a correct sentence:',words:['likes','She','chocolate','cake'],ans:'She likes chocolate cake',tip:'"She likes chocolate cake." — subject (She) + verb (likes) + object!'}
+],
+
+L3:[
+  {type:'mc',topic:'Grammar',img:'',text:'Which word is a NOUN?',hint:'A noun is a person, place, or thing.',opts:['Run','Happy','Quickly','Table'],ans:3,tip:'A noun is a person, place, or thing. "Table" is a THING — it\'s a noun!'},
+  {type:'mc',topic:'Grammar',img:'',text:'Which word is a VERB?',hint:'A verb is an action word.',opts:['Beautiful','Swim','Quickly','Happy'],ans:1,tip:'A verb is an action word. "Swim" is something you DO — it\'s a verb!'},
+  {type:'mc',topic:'Grammar',img:'',text:'Which word is an ADJECTIVE?',hint:'An adjective describes a noun.',opts:['Run','School','Tiny','Slowly'],ans:2,tip:'An adjective describes a noun. "Tiny" describes size — it\'s an adjective!'},
+  {type:'match',topic:'Grammar',text:'Match the word to its type!',pairs:[['Jump','Verb'],['Beautiful','Adjective'],['Quickly','Adverb'],['School','Noun']],tip:'Nouns=things, Verbs=actions, Adjectives=describing, Adverbs=describe how!'},
+  {type:'mc',topic:'Grammar',img:'',text:'What is the plural of "child"?',opts:['Childs','Childes','Children','Childrens'],ans:2,tip:'The plural of "child" is "children" — it\'s irregular and doesn\'t follow normal rules!'},
+  {type:'mc',topic:'Present Tense',img:'',text:'Choose the correct sentence:',opts:['She go to school daily.','She goes to school daily.','She going to school daily.','She gone to school daily.'],ans:1,tip:'With he/she/it, we add -s to verbs. She GOES (not go) to school.'},
+  {type:'fill',topic:'Present Tense',text:'Fill in the blank:',sentence:'There ___ two cats on the roof.',img:'🐱',opts:['is','are','am','be'],ans:'are',tip:'Use "are" with plural nouns (two or more). There ARE two cats!'},
+  {type:'mc',topic:'Present Tense',img:'',text:'Which sentence uses the PRESENT CONTINUOUS correctly?',opts:['She is eat rice.','She eating rice.','She is eating rice.','She are eating rice.'],ans:2,tip:'Present continuous = is/am/are + verb-ing. She IS EATING rice right now!'},
+  {type:'fill',topic:'Present Tense',text:'Fill in the blank:',sentence:'I ___ to school every morning.',img:'🎒',opts:['walk','walks','walking','walked'],ans:'walk',tip:'With "I", we use the base form. I WALK (not walks) to school.'},
+  {type:'match',topic:'Present Tense',text:'Match the subject to the correct verb form!',pairs:[['I','walk'],['She','walks'],['They','walk'],['He','walks']],tip:'He/She/It + verb+s. I/You/We/They + base verb!'},
+  {type:'fill',topic:'Past Tense',text:'Fill in the blank with the correct past tense:',sentence:'Yesterday, I ___ my homework.',img:'📚',opts:['do','does','did','doing'],ans:'did',tip:'"Did" is the past tense of "do". Yesterday = past, so we use "did"!'},
+  {type:'mc',topic:'Past Tense',img:'',text:'Which sentence is in the PAST TENSE?',opts:['I eat rice.','I will eat rice.','I ate rice.','I am eating rice.'],ans:2,tip:'"Ate" is the past tense of "eat". I ATE rice yesterday!'},
+  {type:'mc',topic:'Past Tense',img:'',text:'What is the past tense of "go"?',opts:['Goed','Goes','Going','Went'],ans:3,tip:'"Went" is the irregular past tense of "go". I WENT to the market yesterday!'},
+  {type:'fill',topic:'Past Tense',text:'Fill in the blank:',sentence:'She ___ a delicious cake yesterday.',img:'🎂',opts:['bake','bakes','baked','baking'],ans:'baked',tip:'"Baked" is the past tense of "bake". Add -d or -ed for regular verbs!'},
+  {type:'reorder',topic:'Past Tense',text:'Arrange into a correct past tense sentence:',words:['She','cake','a','yesterday','baked'],ans:'She baked a cake yesterday',tip:'"She baked a cake yesterday." Subject + past verb + object + time!'},
+  {type:'mc',topic:'Reading',text:'Read: "Tom was tired. He went to bed early."\n\nWhy did Tom go to bed early?',img:'',opts:['He was hungry.','He was tired.','He was bored.','He was late.'],ans:1,tip:'The story says Tom was tired — that\'s why he went to bed early!'},
+  {type:'mc',topic:'Reading',text:'Read: "The library is quiet. People go there to read books."\n\nWhat do people do at the library?',img:'',opts:['Play games','Cook food','Read books','Watch TV'],ans:2,tip:'Libraries are places for reading and learning — always quiet there!'},
+  {type:'mc',topic:'Reading',text:'Read: "It was raining. Ali took his umbrella."\n\nWhy did Ali take the umbrella?',img:'',opts:['It was sunny.','It was cold.','It was raining.','He was going swimming.'],ans:2,tip:'We use an umbrella when it rains to keep ourselves dry!'},
+  {type:'fill',topic:'Reading',text:'Read: "Bees make honey." Fill in the blank:',sentence:'Honey is made by ___.',img:'🍯',opts:['bees','ants','flies','wasps'],ans:'bees',tip:'Bees make honey! They collect nectar from flowers to make it.'},
+  {type:'match',topic:'Reading',text:'Read: "Birds sing, fish swim, dogs bark, cats meow." Match each:',pairs:[['Birds','Sing'],['Fish','Swim'],['Dogs','Bark'],['Cats','Meow']],tip:'Every animal has its own special sound or action!'},
+  {type:'mc',topic:'Spelling',img:'🐘',text:'Which spelling is CORRECT?',opts:['Elefant','Elephent','Elephant','Elephan'],ans:2,tip:'E-L-E-P-H-A-N-T. Remember: ph makes the "f" sound in elephant!'},
+  {type:'mc',topic:'Spelling',img:'🎈',text:'Which spelling is CORRECT?',opts:['Baloon','Balloon','Baloone','Ballon'],ans:1,tip:'B-A-L-L-O-O-N. Two L\'s and two O\'s in balloon!'},
+  {type:'mc',topic:'Spelling',img:'🦒',text:'Which spelling is CORRECT?',opts:['Giraffe','Girafe','Girrafe','Giraff'],ans:0,tip:'G-I-R-A-F-F-E. Two F\'s before the E — Giraffe!'},
+  {type:'fill',topic:'Spelling',text:'Fill in the missing letters:',sentence:'B _ _ K (a thing you read)',img:'📖',opts:['OO','EE','AA','UU'],ans:'OO',tip:'BOOK — two O\'s in the middle. B-O-O-K! We read books.'},
+  {type:'mc',topic:'Grammar',img:'',text:'Choose the correct article: "___ elephant is big."',opts:['A','An','The','—'],ans:1,tip:'Use "an" before words starting with a vowel sound (a,e,i,o,u). AN elephant!'},
+  {type:'mc',topic:'Spelling',img:'🌈',text:'Which spelling is CORRECT for the sky\'s arch of colours?',opts:['Raenbow','Rainbow','Rainboe','Rainbo'],ans:1,tip:'R-A-I-N-B-O-W. Rain + bow = Rainbow! It appears after rain.'},
+  {type:'fill',topic:'Grammar',text:'Fill in the blank:',sentence:'___ you like ice cream?',img:'🍦',opts:['Do','Does','Is','Are'],ans:'Do',tip:'Use "Do" with I, you, we, they. DO you like ice cream? Yes, I do!'},
+  {type:'mc',topic:'Past Tense',img:'',text:'What is the past tense of "run"?',opts:['Runned','Ran','Runs','Running'],ans:1,tip:'"Ran" is the irregular past tense of "run". She RAN very fast yesterday!'},
+  {type:'reorder',topic:'Grammar',text:'Build a correct question:',words:['do','What','like','you','to','eat'],ans:'What do you like to eat',tip:'"What do you like to eat?" Question word + do/does + subject + verb!'},
+  {type:'fill',topic:'Reading',text:'Read: "Sara woke up, brushed her teeth, then ate breakfast." What did Sara do FIRST?',sentence:'Sara ___ up first.',img:'',opts:['woke','brushed','ate','cooked'],ans:'woke',tip:'The story says Sara WOKE up first, then brushed her teeth!'}
+],
+
+L4:[
+  {type:'mc',topic:'Adjectives',img:'',text:'Choose the ADJECTIVE: "The clever student answered quickly."',hint:'Adjective describes the noun.',opts:['Answered','Quickly','Clever','Student'],ans:2,tip:'"Clever" is the adjective — it describes HOW the student is. "Quickly" is an adverb!'},
+  {type:'mc',topic:'Adjectives',img:'',text:'Which sentence uses an ADVERB correctly?',opts:['She sings beautiful.','She sings beautifully.','She sings beauty.','She beautifull sings.'],ans:1,tip:'Adverbs often end in -ly. "Beautifully" describes HOW she sings!'},
+  {type:'match',topic:'Adjectives',text:'Match the adjective to its meaning!',pairs:[['Ancient','Very old'],['Enormous','Very big'],['Brave','Not afraid'],['Rapid','Very fast']],tip:'Adjectives make our writing more interesting and descriptive!'},
+  {type:'fill',topic:'Adjectives',text:'Fill in the blank with the correct adjective:',sentence:'The ___ lion roared at the hunter.',img:'🦁',opts:['ferocious','quickly','always','beneath'],ans:'ferocious',tip:'"Ferocious" means extremely fierce or violent. A ferocious lion is very scary!'},
+  {type:'mc',topic:'Adjectives',img:'',text:'Which word is an ADVERB?',opts:['Beautiful','Quick','Loudly','Loud'],ans:2,tip:'"Loudly" is an adverb — it describes HOW something happens. He spoke LOUDLY.'},
+  {type:'fill',topic:'Comparatives',text:'Fill in the blank:',sentence:'An elephant is ___ than a dog.',img:'🐘',opts:['more bigger','biggest','bigger','big'],ans:'bigger',tip:'Use "-er" to compare two things. Elephant is BIGGER than a dog. Add "-er" to short adjectives!'},
+  {type:'mc',topic:'Comparatives',img:'',text:'Choose the correct SUPERLATIVE:',opts:['She is more tall than her sister.','She is the most tallest.','She is the tallest in class.','She is taller than everyone.'],ans:2,tip:'Superlative compares 3 or more. Use "the + -est" or "the most + adjective".'},
+  {type:'fill',topic:'Comparatives',text:'Fill in the blank:',sentence:'This is the ___ cake I have ever tasted!',img:'🎂',opts:['more delicious','delicious','most delicious','deliciouser'],ans:'most delicious',tip:'Use "most" for superlatives with long adjectives. The MOST delicious!'},
+  {type:'mc',topic:'Comparatives',img:'',text:'"Good" → "Better" → ___?',opts:['Goodest','More better','Best','Most good'],ans:2,tip:'Good → Better → Best! These are irregular comparative and superlative forms.'},
+  {type:'reorder',topic:'Comparatives',text:'Arrange into a correct comparative sentence:',words:['is','than','faster','A','cheetah','a','lion'],ans:'A cheetah is faster than a lion',tip:'"A cheetah is faster than a lion." Using -er + than for comparison!'},
+  {type:'mc',topic:'Questions',img:'',text:'Which question is GRAMMATICALLY CORRECT?',opts:['Where she is going?','Where is she going?','Where she going?','Where going she?'],ans:1,tip:'Question word + auxiliary verb + subject + main verb. "Where IS she going?"'},
+  {type:'fill',topic:'Questions',text:'Fill in the blank:',sentence:'___ long have you been studying English?',img:'📚',opts:['What','How','Which','When'],ans:'How',tip:'"How long" asks about duration of time. HOW long have you been here?'},
+  {type:'mc',topic:'Questions',img:'',text:'Choose the correct question tag: "She likes cats, ___?"',opts:['does she','doesn\'t she','isn\'t she','won\'t she'],ans:1,tip:'Positive sentence → negative tag. "She likes cats, DOESN\'T she?" Agree or disagree!'},
+  {type:'reorder',topic:'Questions',text:'Arrange into a correct question:',words:['you','Did','yesterday','homework','your','do'],ans:'Did you do your homework yesterday',tip:'"Did you do your homework yesterday?" Did + subject + verb + object!'},
+  {type:'fill',topic:'Questions',text:'Fill in the blank:',sentence:'___ is your favourite colour?',img:'🎨',opts:['What','How','Which','When'],ans:'What',tip:'"What" asks about things. WHAT is your favourite colour? Mine is blue!'},
+  {type:'mc',topic:'Vocab Plus',img:'',text:'What does "famished" mean?',hint:'Think about how you feel before lunch!',opts:['Very tired','Very happy','Very hungry','Very cold'],ans:2,tip:'"Famished" means extremely hungry! "I\'m absolutely famished — let\'s eat!"'},
+  {type:'mc',topic:'Vocab Plus',img:'',text:'What does "peculiar" mean?',opts:['Beautiful','Strange','Ordinary','Pleasant'],ans:1,tip:'"Peculiar" means strange or unusual. "That peculiar smell came from the kitchen!"'},
+  {type:'fill',topic:'Vocab Plus',text:'Fill in the blank with the correct word:',sentence:'The scientist made a remarkable ___ that changed history.',img:'🔬',opts:['discovery','found','look','see'],ans:'discovery',tip:'A "discovery" is finding something new. Scientists make discoveries all the time!'},
+  {type:'match',topic:'Vocab Plus',text:'Match the word to its synonym!',pairs:[['Happy','Joyful'],['Angry','Furious'],['Tired','Exhausted'],['Big','Enormous']],tip:'Synonyms are words with similar meanings. Using them makes writing more interesting!'},
+  {type:'mc',topic:'Vocab Plus',img:'',text:'What is the ANTONYM (opposite) of "generous"?',opts:['Kind','Giving','Selfish','Wealthy'],ans:2,tip:'"Selfish" is the opposite of "generous". A generous person gives freely; a selfish one does not!'},
+  {type:'mc',topic:'Comprehension',text:'Read: "Despite heavy rain, the children played outside. They laughed and splashed in puddles."\n\nWhat does "despite" mean?',img:'',opts:['Because of','Even though','Instead of','Before'],ans:1,tip:'"Despite" means "even though" — the rain didn\'t stop them from playing!'},
+  {type:'mc',topic:'Comprehension',text:'Read: "The protagonist persevered and achieved her goal."\n\nWhat does "persevered" mean?',img:'',opts:['Gave up easily','Kept trying hard','Changed her mind','Asked for help'],ans:1,tip:'"Persevered" means kept going despite difficulties — never gave up!'},
+  {type:'fill',topic:'Comprehension',text:'Read: "Sara was ecstatic when she won first prize." Fill in the blank:',sentence:'Sara felt very ___ when she won.',img:'🏆',opts:['sad','bored','happy','confused'],ans:'happy',tip:'"Ecstatic" means extremely happy and excited! Sara was over the moon!'},
+  {type:'mc',topic:'Comprehension',text:'Read: "The frugal man saved every coin he earned."\n\nWhat does "frugal" mean?',img:'',opts:['Generous','Careless','Careful with money','Very rich'],ans:2,tip:'"Frugal" means being careful with money and avoiding waste. The opposite of wasteful!'},
+  {type:'reorder',topic:'Comprehension',text:'Arrange into a proper sentence:',words:['the','in','Scientists','research','conducted','laboratory'],ans:'Scientists conducted research in the laboratory',tip:'"Scientists conducted research in the laboratory." Subject + verb + object + place!'},
+  {type:'mc',topic:'Adjectives',img:'',text:'Choose the sentence with the CORRECT order of adjectives:',opts:['A Italian beautiful old car','A beautiful old Italian car','An old beautiful Italian car','Italian beautiful a old car'],ans:1,tip:'Adjective order: Opinion + Size + Age + Colour + Origin + Material. "Beautiful old Italian car"!'},
+  {type:'fill',topic:'Questions',text:'Fill in the blank:',sentence:'"___ did you go last weekend?" "I went to the park."',img:'🌳',opts:['What','Where','When','Who'],ans:'Where',tip:'"Where" asks about place. WHERE did you go? I went to the park!'},
+  {type:'mc',topic:'Vocab Plus',img:'',text:'What does "reluctant" mean?',opts:['Eager and excited','Willing and ready','Unwilling or hesitant','Confident and bold'],ans:2,tip:'"Reluctant" means unwilling to do something. "She was reluctant to speak in front of the class."'},
+  {type:'fill',topic:'Comparatives',text:'Fill in the blank:',sentence:'The blue whale is the ___ animal on Earth.',img:'🐋',opts:['more larger','most largest','largest','larger'],ans:'largest',tip:'Use "the + -est" for superlatives with one or two syllable adjectives. The LARGEST!'},
+  {type:'match',topic:'Adjectives',text:'Match the adjective to its degree!',pairs:[['Good','Better'],['Bad','Worse'],['Far','Farther'],['Little','Less']],tip:'These are irregular comparative forms — they don\'t follow the normal -er pattern!'}
+],
+
+L5:[
+  {type:'mc',topic:'Idioms',img:'🌧️',text:'What does "It\'s raining cats and dogs" mean?',hint:'It\'s an idiom — not literal!',opts:['Animals are falling','It is raining heavily','It is raining lightly','Cats and dogs are wet'],ans:1,tip:'"Raining cats and dogs" is an idiom meaning it\'s raining very heavily!'},
+  {type:'mc',topic:'Idioms',img:'🎾',text:'What does "the ball is in your court" mean?',opts:['Play tennis now','It is your turn to decide','Go to the court','Throw the ball back'],ans:1,tip:'"The ball is in your court" = it\'s your turn to take action or decide!'},
+  {type:'match',topic:'Idioms',text:'Match the idiom to its meaning!',pairs:[['Break a leg','Good luck'],['Hit the books','Study hard'],['Spill the beans','Tell a secret'],['Under the weather','Feeling ill']],tip:'Idioms are expressions whose meaning is different from the literal words!'},
+  {type:'mc',topic:'Idioms',img:'',text:'What does "bite the bullet" mean?',opts:['Eat metal','Avoid something','Endure something painful','Shoot a gun'],ans:2,tip:'"Bite the bullet" means to endure a difficult or painful situation bravely!'},
+  {type:'fill',topic:'Idioms',text:'Fill in the blank:',sentence:'Don\'t give up! Every cloud has a silver ___.',img:'☁️',opts:['lining','edge','side','border'],ans:'lining',tip:'"Every cloud has a silver lining" means even bad situations have something positive!'},
+  {type:'fill',topic:'Passive Voice',text:'Fill in the blank (passive voice):',sentence:'The letter ___ by Sara yesterday.',img:'✉️',opts:['written','was written','is written','wrote'],ans:'was written',tip:'Passive voice: object + was/were + past participle. "Was written" by Sara!'},
+  {type:'mc',topic:'Passive Voice',img:'',text:'Which sentence is in the PASSIVE VOICE?',opts:['The dog chased the cat.','The cat was chased by the dog.','The dog is chasing the cat.','The cat chased the dog.'],ans:1,tip:'Passive voice: The subject receives the action. "The cat WAS CHASED" — cat is the receiver!'},
+  {type:'mc',topic:'Passive Voice',img:'',text:'Change to passive: "Shakespeare wrote Hamlet."',opts:['Hamlet was written by Shakespeare.','Hamlet is written by Shakespeare.','Shakespeare was written by Hamlet.','Hamlet writes Shakespeare.'],ans:0,tip:'Active: Shakespeare (subject) wrote Hamlet. Passive: Hamlet WAS WRITTEN by Shakespeare!'},
+  {type:'reorder',topic:'Passive Voice',text:'Arrange into a passive voice sentence:',words:['built','The','was','bridge','engineers','by'],ans:'The bridge was built by engineers',tip:'"The bridge was built by engineers." Subject + was/were + past participle + by + agent!'},
+  {type:'fill',topic:'Passive Voice',text:'Fill in the blank:',sentence:'The cake ___ by my mother this morning.',img:'🎂',opts:['bake','bakes','is baked','was baked'],ans:'was baked',tip:'"Was baked" — past passive. The cake was baked in the morning (past)!'},
+  {type:'mc',topic:'Reported Speech',text:'Direct: "I am happy," she said.\nReported: She said that she ___.',img:'',opts:['is happy','was happy','were happy','has been happy'],ans:1,tip:'In reported speech, present tense becomes past tense. "Am" → "was"!'},
+  {type:'fill',topic:'Reported Speech',text:'Fill in the blank:',sentence:'He asked me ___ I had finished my work.',img:'',opts:['that','if','what','because'],ans:'if',tip:'In reported yes/no questions, use "if" or "whether". "Asked if" I had finished!'},
+  {type:'mc',topic:'Reported Speech',text:'Direct: "Where do you live?" he asked.\nReported: He asked where ___.',img:'',opts:['do I live','I lived','did I live','I live'],ans:1,tip:'In reported speech, the verb shifts back. Present "live" → past "lived"!'},
+  {type:'reorder',topic:'Reported Speech',text:'Change to reported speech:',words:['she','said','that','tired','was'],ans:'she said that she was tired',tip:'"She said that she was tired." Reporting verb + that + subject + past verb!'},
+  {type:'match',topic:'Reported Speech',text:'Match the direct to reported speech!',pairs:[['I am happy','was happy'],['I will come','would come'],['I can swim','could swim'],['I have eaten','had eaten']],tip:'Tense shifts back in reported speech: am→was, will→would, can→could, have→had!'},
+  {type:'mc',topic:'Advanced',img:'',text:'Which sentence is grammatically correct?',opts:['If I was rich, I would travel.','If I were rich, I would travel.','If I am rich, I will travel.','If I be rich, I travel.'],ans:1,tip:'"If I WERE rich" — the subjunctive uses "were" even with I for hypothetical situations!'},
+  {type:'mc',topic:'Advanced',img:'',text:'What is a CLAUSE?',hint:'Think about parts of a sentence.',opts:['A type of punctuation','A group of words with a subject and verb','A single describing word','A type of paragraph'],ans:1,tip:'A clause is a group of words with both a subject and a verb. "She runs" is a clause!'},
+  {type:'fill',topic:'Advanced',text:'Fill in the blank:',sentence:'___ he was tired, he kept working.',img:'💪',opts:['Because','Although','So','Since'],ans:'Although',tip:'"Although" shows contrast — even though he was tired, he continued working!'},
+  {type:'mc',topic:'Advanced',img:'',text:'Which sentence uses a GERUND correctly?',opts:['She enjoy to swim.','She enjoys swimming.','She enjoys to swimming.','She enjoy swimming.'],ans:1,tip:'A gerund is a verb + -ing used as a noun. "Swimming" is the gerund here. She enjoys SWIMMING!'},
+  {type:'match',topic:'Advanced',text:'Match the literary device to the example!',pairs:[['Simile','As brave as a lion'],['Metaphor','Life is a journey'],['Alliteration','Peter Piper picked'],['Personification','The wind whispered']],tip:'Literary devices make writing more vivid and interesting to read!'},
+  {type:'mc',topic:'Essay',img:'',text:'Which is the BEST topic sentence for a paragraph about pollution?',opts:['Pollution is bad.','There are many types of pollution that seriously harm our environment.','I don\'t like pollution.','Pollution happens everywhere.'],ans:1,tip:'A good topic sentence is specific, clear, and introduces the main idea of the paragraph!'},
+  {type:'fill',topic:'Essay',text:'Fill in the blank:',sentence:'___, the government introduced new laws to reduce pollution.',img:'🌿',opts:['Consequently','Despite','Although','However'],ans:'Consequently',tip:'"Consequently" shows cause and effect — as a result of something, something else happened!'},
+  {type:'mc',topic:'Essay',img:'',text:'Which connective shows CONTRAST?',opts:['Furthermore','In addition','However','Therefore'],ans:2,tip:'"However" shows contrast or a different viewpoint. "She studied hard. HOWEVER, she failed the test."'},
+  {type:'mc',topic:'Idioms',img:'',text:'What does "actions speak louder than words" mean?',opts:['Speaking is more important than doing','What you do is more important than what you say','Words are very loud','Actions make noise'],ans:1,tip:'This proverb means it\'s better to show something through actions rather than just talking about it!'},
+  {type:'fill',topic:'Advanced',text:'Fill in the blank:',sentence:'The teacher asked the students to ___ their essays before submitting.',img:'✏️',opts:['right','rewrite','wrote','writing'],ans:'rewrite',tip:'"Rewrite" means to write again, usually to improve. Always proofread and rewrite your essays!'},
+  {type:'mc',topic:'Essay',img:'',text:'What is the PURPOSE of a conclusion in an essay?',opts:['To introduce new ideas','To summarise the main points','To list all facts','To ask the reader questions'],ans:1,tip:'A conclusion summarises the main points and often restates the thesis in a new way!'},
+  {type:'reorder',topic:'Essay',text:'Arrange this conclusion sentence:',words:['In','can','conclusion','that','we','see','pollution','serious','is','problem','a'],ans:'In conclusion we can see that pollution is a serious problem',tip:'Conclusion sentences often start with "In conclusion" to signal the end of the essay!'},
+  {type:'mc',topic:'Passive Voice',img:'',text:'Which sentence correctly uses the passive voice in PRESENT PERFECT?',opts:['The report is written.','The report has been written.','The report was written.','The report will be written.'],ans:1,tip:'Present perfect passive: has/have + been + past participle. "Has BEEN WRITTEN" — done recently!'},
+  {type:'fill',topic:'Reported Speech',text:'Fill in the blank:',sentence:'The teacher told us ___ be quiet during the exam.',img:'🤫',opts:['to','that','if','so'],ans:'to',tip:'Use "to + base verb" for reported commands. "Told us TO be quiet" — a reported instruction!'},
+  {type:'match',topic:'Idioms',text:'Match the animal idiom to its meaning!',pairs:[['Let the cat out of the bag','Reveal a secret'],['Kill two birds with one stone','Achieve two things at once'],['A wolf in sheep\'s clothing','A dangerous person who seems safe'],['The elephant in the room','An obvious problem no one mentions']],tip:'Animal idioms are very common in English! Learning them helps you understand native speakers.'}
+],
+
+L6:[
+  {type:'mc',topic:'Debate',img:'',text:'What is a "thesis statement" in a debate?',hint:'Think about the main argument.',opts:['A list of facts','The main claim or argument you are defending','A question you ask','The conclusion of your speech'],ans:1,tip:'A thesis statement is the central claim of your argument — the position you are defending!'},
+  {type:'mc',topic:'Debate',img:'',text:'Which word signals a COUNTER-ARGUMENT?',opts:['Furthermore','Additionally','Nevertheless','Similarly'],ans:2,tip:'"Nevertheless" means "despite that" — it introduces a counter-argument or contrasting point!'},
+  {type:'fill',topic:'Debate',text:'Fill in the blank:',sentence:'___ my opponent\'s view has merit, I believe the evidence strongly supports my position.',img:'🎤',opts:['Because','Although','Therefore','Since'],ans:'Although',tip:'"Although" concedes a point before presenting a stronger counter-argument. Useful in debate!'},
+  {type:'mc',topic:'Debate',img:'',text:'What does "rebut" mean in a debate context?',opts:['Agree with the opponent','Repeat your argument','Counter or disprove the opponent\'s argument','Leave the debate'],ans:2,tip:'"Rebut" means to counter or disprove what the opponent said. A strong rebuttal wins debates!'},
+  {type:'match',topic:'Debate',text:'Match the debate term to its definition!',pairs:[['Thesis','Main argument'],['Evidence','Facts that support claim'],['Rebuttal','Counter-argument'],['Conclusion','Summary of points']],tip:'Knowing debate terminology helps you structure your arguments clearly and persuasively!'},
+  {type:'mc',topic:'Critical Reading',text:'Read: "The study, conducted by 50 scientists over 10 years, found conclusive evidence that exercise improves mental health."\n\nWhy is this evidence STRONG?',img:'',opts:['It has a big number','It was conducted over a long time by many experts','It mentions mental health','It is written in a long sentence'],ans:1,tip:'Strong evidence comes from many experts over a long period — it shows thoroughness and reliability!'},
+  {type:'mc',topic:'Critical Reading',text:'A writer states: "Everyone knows that social media is harmful to teenagers." What is WRONG with this claim?',img:'',opts:['It is too short','It is a hasty generalisation with no evidence','It uses simple words','It mentions teenagers'],ans:1,tip:'"Everyone knows" is a hasty generalisation — it makes a broad claim without specific evidence!'},
+  {type:'fill',topic:'Critical Reading',text:'Fill in the blank:',sentence:'A reader who ___ the text looks for hidden meanings and assumptions.',img:'🔍',opts:['skims','analyses','copies','memorises'],ans:'analyses',tip:'Critical reading involves ANALYSING text — looking beyond the surface to find deeper meanings!'},
+  {type:'mc',topic:'Critical Reading',text:'What is the TONE of: "Despite relentless opposition, she persevered with quiet determination."',img:'',opts:['Angry and bitter','Admiring and respectful','Humorous and light','Fearful and tense'],ans:1,tip:'Words like "relentless," "persevered," and "quiet determination" create an ADMIRING tone!'},
+  {type:'match',topic:'Critical Reading',text:'Match the reading strategy to what it helps you do!',pairs:[['Inference','Read between the lines'],['Summarising','State main ideas briefly'],['Evaluation','Judge the quality of writing'],['Analysis','Break text into parts']],tip:'Good readers use multiple strategies to fully understand and evaluate what they read!'},
+  {type:'mc',topic:'Advanced Grammar',img:'',text:'Which sentence correctly uses a RELATIVE CLAUSE?',opts:['The man, who he is my uncle, is kind.','The man who is my uncle is kind.','The man which is my uncle is kind.','The man, whom is my uncle, is kind.'],ans:1,tip:'"Who" introduces a relative clause for people. "The man WHO is my uncle" — no extra "he"!'},
+  {type:'mc',topic:'Advanced Grammar',img:'',text:'Choose the sentence with CORRECT PUNCTUATION for a relative clause:',opts:['My sister who is a doctor lives in KL.','My sister, who is a doctor, lives in KL.','My sister, who is a doctor lives in KL.','My sister who is a doctor, lives in KL.'],ans:1,tip:'A non-defining relative clause (extra info) needs commas on both sides: "who is a doctor"!'},
+  {type:'fill',topic:'Advanced Grammar',text:'Fill in the blank:',sentence:'By the time she arrived, we ___ already finished dinner.',img:'🍽️',opts:['have','had','has','have had'],ans:'had',tip:'Past perfect: had + past participle. "Had finished" — done before another past action!'},
+  {type:'mc',topic:'Advanced Grammar',img:'',text:'What tense is: "She will have completed the project by Friday."?',opts:['Future simple','Future perfect','Future continuous','Present perfect'],ans:1,tip:'Future perfect: will + have + past participle. Shows something will be COMPLETED before a future time!'},
+  {type:'match',topic:'Advanced Grammar',text:'Match the conditional to its meaning!',pairs:[['Zero conditional','General truth'],['First conditional','Possible future'],['Second conditional','Unlikely situation'],['Third conditional','Impossible past']],tip:'The four conditionals show different levels of possibility: real, likely, unlikely, and impossible!'},
+  {type:'mc',topic:'Literature',img:'',text:'What is a "protagonist" in a story?',opts:['The villain','The main character','The narrator','A minor character'],ans:1,tip:'The protagonist is the main character — the one the story follows. Harry Potter is the protagonist!'},
+  {type:'mc',topic:'Literature',img:'',text:'What is IRONY?',opts:['A happy ending','When something is the opposite of what is expected','A type of rhyme','A very sad story'],ans:1,tip:'Irony is when the reality is the opposite of what is expected or said. A fire station burning down is ironic!'},
+  {type:'fill',topic:'Literature',text:'Fill in the blank:',sentence:'A ___ is a story that teaches a moral lesson, often using animals as characters.',img:'📖',opts:['novel','poem','fable','biography'],ans:'fable',tip:'A FABLE is a short story with a moral lesson. Aesop\'s Fables (like The Tortoise and the Hare) are famous examples!'},
+  {type:'match',topic:'Literature',text:'Match the literary term to its definition!',pairs:[['Protagonist','Main character'],['Antagonist','The villain/opposing force'],['Conflict','The main problem'],['Resolution','How conflict is solved']],tip:'Understanding story structure helps you analyse and write better stories!'},
+  {type:'mc',topic:'Literature',text:'Read: "The stars were diamonds scattered on a velvet sky."\n\nWhat literary device is used?',img:'',opts:['Simile','Metaphor','Alliteration','Onomatopoeia'],ans:1,tip:'This is a METAPHOR — directly comparing stars to diamonds WITHOUT using "like" or "as"!'},
+  {type:'mc',topic:'Creative Writing',img:'',text:'Which opening sentence is MOST EFFECTIVE for a story?',opts:['My name is Ali and I am going to tell you a story.','It was a dark and stormy night.','One day, something happened.','The explosion sent shockwaves through the entire building.'],ans:3,tip:'Effective opening sentences start with action or tension to hook the reader immediately!'},
+  {type:'fill',topic:'Creative Writing',text:'Fill in the blank:',sentence:'Using specific ___ in writing helps readers visualise the scene clearly.',img:'✍️',opts:['verbs','details','pages','titles'],ans:'details',tip:'Specific details make writing vivid! Instead of "a dog," write "a small, brown, scruffy terrier"!'},
+  {type:'mc',topic:'Creative Writing',img:'',text:'What is "Show, don\'t tell" in writing?',opts:['Writing shorter sentences','Using pictures instead of words','Describing feelings through actions rather than stating them directly','Telling the reader what to think'],ans:2,tip:'"Show don\'t tell" means describing HOW someone shows emotion. Show: "Her hands trembled." Tell: "She was scared."'},
+  {type:'reorder',topic:'Creative Writing',text:'Arrange into an effective descriptive sentence:',words:['The','ancient','crumbled','slowly','stone','wall'],ans:'The ancient stone wall crumbled slowly',tip:'"The ancient stone wall crumbled slowly" — adjectives before noun, adverb after verb for clarity!'},
+  {type:'match',topic:'Creative Writing',text:'Match the writing technique to its effect!',pairs:[['Short sentences','Create tension'],['Long sentences','Build atmosphere'],['Dialogue','Show character'],['Repetition','Emphasise a point']],tip:'Skilled writers vary their techniques to create different effects on the reader!'},
+  {type:'mc',topic:'Debate',img:'',text:'What does "ad hominem" mean in a debate?',opts:['A strong argument','Attacking the person rather than the argument','Using statistics','Agreeing with the opponent'],ans:1,tip:'"Ad hominem" is a logical fallacy — attacking the person instead of their argument. Always attack the ARGUMENT, not the person!'},
+  {type:'fill',topic:'Advanced Grammar',text:'Fill in the blank:',sentence:'She ___ the violin for ten years when she won the competition.',img:'🎻',opts:['played','plays','had been playing','is playing'],ans:'had been playing',tip:'Past perfect continuous: had + been + verb-ing. Shows duration up to a past point. Had been PLAYING for ten years!'},
+  {type:'mc',topic:'Critical Reading',text:'What is a "primary source" in research?',opts:['A textbook','An original document or firsthand account','A summary by another writer','An encyclopedia entry'],ans:1,tip:'A primary source is an original, firsthand account — like a diary, interview, or original research paper!'},
+  {type:'mc',topic:'Literature',img:'',text:'What is the "theme" of a story?',opts:['The main character','Where the story takes place','The central message or lesson','The sequence of events'],ans:2,tip:'The theme is the central message or lesson of a story. Themes include: friendship, courage, justice, love!'},
+  {type:'reorder',topic:'Debate',text:'Arrange this persuasive sentence:',words:['evidence','compelling','strongly','The','that','suggests','action','immediate','is','required'],ans:'The compelling evidence strongly suggests that immediate action is required',tip:'Persuasive writing uses strong verbs and adjectives to make arguments sound convincing!'}
+]
+};
+
+// ============================================================
+// BADGES
+// ============================================================
+var ALL_BADGES = [
+  {id:'first_star',icon:'⭐',name:'First Star'},
+  {id:'perfect',icon:'💎',name:'Perfect Score'},
+  {id:'L1_done',icon:'🐣',name:'Starter'},
+  {id:'L2_done',icon:'🐛',name:'Explorer'},
+  {id:'L3_done',icon:'🦋',name:'Adventurer'},
+  {id:'L4_done',icon:'🦅',name:'Champion'},
+  {id:'L5_done',icon:'🦁',name:'Master'},
+  {id:'L6_done',icon:'👑',name:'Legend'},
+  {id:'star30',icon:'🌟',name:'Star Collector'},
+  {id:'all_done',icon:'🎓',name:'Graduate'},
+  {id:'streak5',icon:'🔥',name:'On Fire!'},
+  {id:'comeback',icon:'💪',name:'Comeback Kid'}
+];
+
+var AVATARS = ['🦊','🐻','🐱','🐶','🐸','🦁','🐼','🐨','🦋','🐙','🦄','🐯'];
+
+// ============================================================
+// STATE
+// ============================================================
+var S = {
+  profiles: JSON.parse(localStorage.getItem('ea_profiles') || '[]'),
+  leaderboard: JSON.parse(localStorage.getItem('ea_lb') || '[]'),
+  activeProfile: null, activeLevel: null,
+  questions: [], idx: 0, stars: 0, lives: 3,
+  matchSel: null, matchMatched: [],
+  reorderPlaced: [], reorderBank: [],
+  consec: 0, newBadges: [],
+  _pendingAvatar: '🦊'
+};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
+  document.getElementById(id).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goLevels() { showPage('pg-levels'); initLevels(); }
+
+// ============================================================
+// LEVEL PAGE
+// ============================================================
+function initLevels() {
+  renderProfiles();
+  renderLevelGrid();
+  renderLB('lb-levels');
+}
+
+function renderLevelGrid() {
+  var el = document.getElementById('level-grid');
+  el.innerHTML = LEVELS_DATA.map(function(lv) {
+    var badgeId = lv.id + '_done';
+    var done = S.activeProfile && (S.activeProfile.badges||[]).includes(badgeId);
+    var bestPct = 0;
+    if (S.activeProfile && S.activeProfile.history) {
+      var h = S.activeProfile.history.filter(function(x){ return x.level === lv.id; });
+      if (h.length) bestPct = Math.max.apply(null, h.map(function(x){ return x.pct; }));
+    }
+    return '<div class="level-tile ' + lv.tileClass + '" onclick="pickLevel(\'' + lv.id + '\')">' +
+      (done ? '<span class="lv-done-badge">✅</span>' : '') +
+      '<span class="lv-icon">' + lv.icon + '</span>' +
+      '<div class="lv-name">' + lv.name + '</div>' +
+      '<button class="lv-btn">' + (done ? 'Play Again 🔄' : 'Start! 🎮') + '</button>' +
+      (bestPct ? '<span class="lv-best">Best: ' + bestPct + '%</span>' : '') +
+    '</div>';
+  }).join('');
+}
+
+function pickLevel(id) {
+  if (!S.activeProfile) { showToast('Please select a player first! 👆'); return; }
+  S.activeLevel = LEVELS_DATA.find(function(l){ return l.id === id; });
+  startQuiz();
+}
+
+// ============================================================
+// PROFILES
+// ============================================================
+function renderProfiles() {
+  var el = document.getElementById('profile-row');
+  if (!S.profiles.length) {
+    el.innerHTML = '<div style="font-size:12px;color:var(--light);font-weight:700;text-align:center;width:100%;">No players yet. Create one! 👆</div>';
+    return;
+  }
+  el.innerHTML = S.profiles.map(function(p, i) {
+    var sel = S.activeProfile && S.activeProfile.id === p.id ? ' sel' : '';
+    var totalStars = (p.history||[]).reduce(function(a,h){ return a+(h.stars||0); }, 0);
+    return '<div class="p-chip' + sel + '" onclick="selectProfile(' + i + ')">' +
+      '<span class="p-av">' + (p.avatar||'🦊') + '</span>' +
+      '<div><div class="p-nm">' + p.name + '</div><div class="p-st">⭐ ' + totalStars + '</div></div>' +
+      '<span class="p-del" onclick="delProfile(event,' + i + ')">✕</span>' +
+    '</div>';
+  }).join('');
+}
+
+function selectProfile(i) {
+  S.activeProfile = S.profiles[i];
+  renderProfiles(); renderLevelGrid();
+}
+
+function openNewP() {
+  document.getElementById('new-p-form').style.display = 'block';
+  document.getElementById('btn-new-p').style.display = 'none';
+  var avRow = document.getElementById('av-row');
+  avRow.innerHTML = AVATARS.map(function(a,i){
+    return '<span class="av-item' + (i===0?' sel':'') + '" id="av'+i+'" onclick="pickAv('+i+',\''+a+'\')">' + a + '</span>';
+  }).join('');
+  S._pendingAvatar = AVATARS[0];
+}
+function pickAv(i, av) {
+  S._pendingAvatar = av;
+  document.querySelectorAll('.av-item').forEach(function(e){ e.classList.remove('sel'); });
+  document.getElementById('av'+i).classList.add('sel');
+}
+function cancelNewP() {
+  document.getElementById('new-p-form').style.display = 'none';
+  document.getElementById('btn-new-p').style.display = 'inline-block';
+}
+function saveProfile() {
+  var name = document.getElementById('inp-name').value.trim();
+  if (!name) { showToast('Please enter your name!'); return; }
+  if (S.profiles.find(function(p){ return p.name.toLowerCase()===name.toLowerCase(); })) {
+    showToast('That name already exists!'); return;
+  }
+  var p = {id:Date.now(), name:name, avatar:S._pendingAvatar||'🦊', history:[], badges:[]};
+  S.profiles.push(p); saveProfiles();
+  S.activeProfile = p;
+  cancelNewP(); document.getElementById('inp-name').value = '';
+  renderProfiles(); renderLevelGrid();
+  showToast('Welcome, ' + name + '! 🎉');
+}
+function delProfile(e, i) {
+  e.stopPropagation();
+  if (!confirm('Delete this profile? All progress will be lost.')) return;
+  var rem = S.profiles.splice(i,1)[0];
+  if (S.activeProfile && S.activeProfile.id === rem.id) S.activeProfile = null;
+  saveProfiles(); renderProfiles(); renderLevelGrid();
+}
+function saveProfiles() { localStorage.setItem('ea_profiles', JSON.stringify(S.profiles)); }
+
+// ============================================================
+// START QUIZ
+// ============================================================
+function startQuiz() {
+  var qs = QUESTIONS[S.activeLevel.id];
+  S.questions = shuffle(qs.slice()).slice(0, Math.min(30, qs.length));
+  S.idx = 0; S.stars = 0; S.lives = 3; S.consec = 0; S.newBadges = [];
+  S.matchSel = null; S.matchMatched = [];
+  S.reorderPlaced = []; S.reorderBank = [];
+
+  document.getElementById('qbar-av').textContent = S.activeProfile.avatar || '🦊';
+  document.getElementById('qbar-name').textContent = S.activeProfile.name;
+
+  showPage('pg-quiz');
+  renderQ();
+}
+
+// ============================================================
+// RENDER QUESTION
+// ============================================================
+function renderQ() {
+  var q = S.questions[S.idx];
+  var total = S.questions.length;
+  var lv = S.activeLevel;
+
+  document.getElementById('q-label').textContent = 'Question ' + (S.idx+1) + ' / ' + total;
+  document.getElementById('q-topic-lbl').textContent = q.topic;
+  document.getElementById('prog-fill').style.width = Math.round((S.idx/total)*100) + '%';
+  document.getElementById('prog-fill').style.background = 'linear-gradient(90deg,' + lv.color + ',' + lv.colorD + ')';
+  document.getElementById('qbar-stars').textContent = '⭐ ' + S.stars;
+
+  var livesEl = document.getElementById('qbar-lives');
+  livesEl.innerHTML = '';
+  for (var i=0;i<3;i++) { var sp=document.createElement('span'); sp.textContent=i<S.lives?'❤️':'🖤'; livesEl.appendChild(sp); }
+
+  var tb = document.getElementById('topic-badge');
+  tb.textContent = q.topic;
+  tb.style.background = lv.color + '22';
+  tb.style.color = lv.colorD;
+  tb.style.border = '1.5px solid ' + lv.color + '55';
+
+  var emojiEl = document.getElementById('q-emoji');
+  if (q.img) { emojiEl.textContent = q.img; emojiEl.style.display = 'block'; }
+  else { emojiEl.style.display = 'none'; }
+
+  document.getElementById('q-text').textContent = q.text;
+  var hintEl = document.getElementById('q-hint');
+  if (q.hint) { hintEl.textContent = '💡 Hint: ' + q.hint; hintEl.style.display = 'block'; }
+  else { hintEl.style.display = 'none'; }
+  document.getElementById('q-sentence').style.display = 'none';
+
+  // Clear all input areas
+  ['q-choices','q-blank-opts','q-match','q-reorder'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.innerHTML = ''; el.style.display = 'none';
+  });
+  document.getElementById('q-choices').style.display = 'flex';
+  document.getElementById('fb-card').style.display = 'none';
+
+  if (q.type==='mc') renderMC(q);
+  else if (q.type==='fill') renderFill(q);
+  else if (q.type==='match') renderMatch(q);
+  else if (q.type==='reorder') renderReorder(q);
+
+  var card = document.getElementById('q-card');
+  card.className = 'q-card';
+  void card.offsetWidth;
+  card.className = 'q-card fade-up';
+}
+
+// ---- MC ----
+var LTRS = ['A','B','C','D'];
+function renderMC(q) {
+  var box = document.getElementById('q-choices');
+  box.style.display = 'flex';
+  q.opts.forEach(function(opt,i){
+    var btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.innerHTML = '<span class="choice-ltr">'+LTRS[i]+'</span><span>'+opt+'</span>';
+    btn.onclick = function(){ answerMC(i,q); };
+    box.appendChild(btn);
+  });
+}
+function answerMC(idx,q) {
+  document.querySelectorAll('.choice-btn').forEach(function(b){ b.disabled=true; });
+  var ok = idx===q.ans;
+  document.querySelectorAll('.choice-btn')[idx].classList.add(ok?'correct':'wrong');
+  if (!ok) document.querySelectorAll('.choice-btn')[q.ans].classList.add('reveal');
+  handleAnswer(ok,q.tip);
+}
+
+// ---- FILL ----
+function renderFill(q) {
+  document.getElementById('q-choices').style.display = 'none';
+  var sentEl = document.getElementById('q-sentence');
+  sentEl.style.display = 'block';
+  sentEl.innerHTML = q.sentence.replace('___','<span class="blank-slot" id="bslot">___</span>');
+  var optsEl = document.getElementById('q-blank-opts');
+  optsEl.style.display = 'flex';
+  shuffle(q.opts.slice()).forEach(function(w){
+    var btn = document.createElement('button');
+    btn.className = 'blank-chip'; btn.textContent = w;
+    btn.onclick = function(){ answerFill(w,q,btn); };
+    optsEl.appendChild(btn);
+  });
+}
+function answerFill(word,q,btn) {
+  document.querySelectorAll('.blank-chip').forEach(function(b){ b.disabled=true; b.classList.add('used'); });
+  btn.disabled=false; btn.classList.remove('used');
+  var ok = word===q.ans;
+  btn.classList.add(ok?'chip-ok':'chip-err');
+  var slot = document.getElementById('bslot');
+  if (slot) { slot.textContent=ok?word:'✗ '+q.ans; slot.style.borderColor=ok?'#4CAF50':'#FF6B6B'; slot.style.color=ok?'#1a7a3c':'#9f1239'; }
+  handleAnswer(ok,q.tip);
+}
+
+// ---- MATCH ----
+function renderMatch(q) {
+  document.getElementById('q-choices').style.display = 'none';
+  S.matchSel=null; S.matchMatched=[];
+  var box = document.getElementById('q-match');
+  box.style.display = 'block';
+  var lCol=document.createElement('div'), rCol=document.createElement('div');
+  lCol.innerHTML='<div class="match-col-lbl">Word</div>';
+  rCol.innerHTML='<div class="match-col-lbl">Match</div>';
+  var rights = shuffle(q.pairs.map(function(p){ return p[1]; }));
+  q.pairs.forEach(function(pair){
+    var b=document.createElement('div'); b.className='match-item'; b.textContent=pair[0]; b.dataset.val=pair[0]; b.dataset.side='L';
+    b.onclick=function(){ doMatch(b,q); }; lCol.appendChild(b);
+  });
+  rights.forEach(function(r){
+    var b=document.createElement('div'); b.className='match-item'; b.textContent=r; b.dataset.val=r; b.dataset.side='R';
+    b.onclick=function(){ doMatch(b,q); }; rCol.appendChild(b);
+  });
+  var grid=document.createElement('div'); grid.className='match-grid';
+  grid.appendChild(lCol); grid.appendChild(rCol); box.appendChild(grid);
+}
+function doMatch(el,q) {
+  if (el.classList.contains('m-ok')||el.classList.contains('m-err')) return;
+  if (!S.matchSel) {
+    document.querySelectorAll('.match-item').forEach(function(m){ m.classList.remove('m-sel'); });
+    el.classList.add('m-sel'); S.matchSel=el; return;
+  }
+  if (S.matchSel.dataset.side===el.dataset.side) {
+    S.matchSel.classList.remove('m-sel'); el.classList.add('m-sel'); S.matchSel=el; return;
+  }
+  var lEl=S.matchSel.dataset.side==='L'?S.matchSel:el;
+  var rEl=S.matchSel.dataset.side==='R'?S.matchSel:el;
+  var ok=q.pairs.some(function(p){ return p[0]===lEl.dataset.val&&p[1]===rEl.dataset.val; });
+  lEl.classList.remove('m-sel'); rEl.classList.remove('m-sel'); S.matchSel=null;
+  if (ok) {
+    lEl.classList.add('m-ok'); rEl.classList.add('m-ok');
+    S.matchMatched.push(lEl.dataset.val);
+    if (S.matchMatched.length===q.pairs.length) {
+      S.stars++; S.consec++;
+      document.getElementById('qbar-stars').textContent='⭐ '+S.stars;
+      setTimeout(function(){ showFeedback(true,q.tip,S.idx>=S.questions.length-1); },400);
+    }
+  } else {
+    lEl.classList.add('m-err'); rEl.classList.add('m-err');
+    S.consec=0;
+    setTimeout(function(){ lEl.classList.remove('m-err'); rEl.classList.remove('m-err'); },900);
+  }
+}
+
+// ---- REORDER ----
+function renderReorder(q) {
+  document.getElementById('q-choices').style.display='none';
+  S.reorderPlaced=[]; S.reorderBank=shuffle(q.words.slice());
+  var box=document.getElementById('q-reorder'); box.style.display='block';
+  box.innerHTML='<div class="reorder-zone" id="rzone"><span style="font-size:13px;color:var(--light);font-weight:700;">Tap words to build the sentence</span></div>'+
+    '<div class="word-bank-lbl" style="margin-top:10px;">Word bank:</div>'+
+    '<div class="word-bank" id="wbank"></div>'+
+    '<div style="display:flex;gap:8px;margin-top:10px;">'+
+    '<button class="btn-sm" style="background:#f3f4f6;color:var(--dark);padding:9px 14px;border:none;border-radius:10px;font-family:Nunito,sans-serif;font-size:13px;font-weight:800;cursor:pointer;" onclick="clearReorder()">Clear ✕</button>'+
+    '<button class="btn-sm" style="background:#7C3AED;color:#fff;padding:9px 14px;border:none;border-radius:10px;font-family:Nunito,sans-serif;font-size:13px;font-weight:800;cursor:pointer;" onclick="checkReorder(\''+encodeURIComponent(q.ans)+'\',\''+encodeURIComponent(q.tip)+'\')">Check ✓</button>'+
+    '</div>';
+  renderWBank();
+}
+function renderWBank() {
+  var bank=document.getElementById('wbank'); if(!bank) return;
+  bank.innerHTML=S.reorderBank.map(function(w,i){
+    if(w===null) return '';
+    return '<div class="word-tile" onclick="placeW('+i+')">'+w+'</div>';
+  }).join('');
+  var dz=document.getElementById('rzone'); if(!dz) return;
+  if (S.reorderPlaced.length) {
+    dz.className='reorder-zone has-w';
+    dz.innerHTML=S.reorderPlaced.map(function(e,i){ return '<span class="word-tile placed" onclick="removeW('+i+')">'+e.split('_')[0]+'</span>'; }).join('');
+  } else {
+    dz.className='reorder-zone';
+    dz.innerHTML='<span style="font-size:13px;color:var(--light);font-weight:700;">Tap words to build the sentence</span>';
+  }
+}
+function placeW(i) { S.reorderPlaced.push(S.reorderBank[i]+'_'+i); S.reorderBank[i]=null; renderWBank(); }
+function removeW(i) { var e=S.reorderPlaced.splice(i,1)[0]; var p=e.split('_'); S.reorderBank[parseInt(p[1])]=p[0]; renderWBank(); }
+function clearReorder() { S.reorderPlaced.forEach(function(e){ var p=e.split('_'); S.reorderBank[parseInt(p[1])]=p[0]; }); S.reorderPlaced=[]; renderWBank(); }
+function checkReorder(ansEnc,tipEnc) {
+  if (!S.reorderPlaced.length) { showToast('Place some words first!'); return; }
+  var ans=decodeURIComponent(ansEnc), tip=decodeURIComponent(tipEnc);
+  var built=S.reorderPlaced.map(function(e){ return e.split('_')[0]; }).join(' ');
+  var ok=built.toLowerCase().trim()===ans.toLowerCase().trim();
+  document.querySelectorAll('.word-tile').forEach(function(t){ t.style.pointerEvents='none'; });
+  var dz=document.getElementById('rzone');
+  if (dz) { dz.style.borderColor=ok?'#4CAF50':'#FF6B6B'; dz.style.background=ok?'#f0fff4':'#fff5f5'; }
+  if (!ok) {
+    var div=document.createElement('div'); div.style.cssText='margin-top:8px;font-size:13px;font-weight:700;color:#1a7a3c;';
+    div.textContent='✓ Correct answer: '+ans; document.getElementById('q-reorder').appendChild(div);
+  }
+  handleAnswer(ok,tip);
+}
+
+// ============================================================
+// ANSWER HANDLING
+// ============================================================
+function handleAnswer(ok,tip) {
+  if (ok) { S.stars++; S.consec++; document.getElementById('qbar-stars').textContent='⭐ '+S.stars; }
+  else {
+    S.lives--; S.consec=0;
+    var livesEl=document.getElementById('qbar-lives'); livesEl.innerHTML='';
+    for (var i=0;i<3;i++) { var sp=document.createElement('span'); sp.textContent=i<S.lives?'❤️':'🖤'; if(i===S.lives) sp.style.animation='shake .3s ease'; livesEl.appendChild(sp); }
+    if (S.lives<=0) { setTimeout(finishQuiz,500); return; }
+  }
+  if (S.questions[S.idx].type!=='match') showFeedback(ok,tip,S.idx>=S.questions.length-1);
+}
+
+function showFeedback(ok,tip,isLast) {
+  var msgs_ok=['Great job! 🌟','Correct! 🎉','Well done! ✨','Fantastic! 💪','Excellent! 🏆'];
+  var msgs_err=['Not quite!','Keep trying! 💡','Almost there!','Good effort! 👊','Learn from this!'];
+  document.getElementById('fb-icon').textContent=ok?'⭐':'💡';
+  document.getElementById('fb-icon').className=ok?'fb-icon pop':'fb-icon';
+  document.getElementById('fb-title').textContent=ok?msgs_ok[Math.floor(Math.random()*5)]:msgs_err[Math.floor(Math.random()*5)];
+  document.getElementById('fb-title').style.color=ok?'#1a7a3c':'#9f1239';
+  document.getElementById('fb-tip').textContent=tip;
+  document.getElementById('btn-next').textContent=isLast?'See My Results ✓':'Next Question →';
+  var fb=document.getElementById('fb-card');
+  fb.style.display='block'; fb.className='fb-card fade-up';
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function nextQ() {
+  S.idx++;
+  if (S.idx<S.questions.length && S.lives>0) {
+    S.matchSel=null; S.matchMatched=[];
+    S.reorderPlaced=[]; S.reorderBank=[];
+    renderQ();
+  } else finishQuiz();
+}
+
+function confirmExit() {
+  document.getElementById('exit-modal').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('exit-modal').classList.remove('show');
+}
+function doExit() {
+  closeModal();
+  goLevels();
+}
+
+// ============================================================
+// FINISH
+// ============================================================
+function finishQuiz() {
+  var total=S.questions.length;
+  var pct=Math.round((S.stars/total)*100);
+  var grade=getGrade(pct);
+  var lv=S.activeLevel;
+
+  if (!S.activeProfile.history) S.activeProfile.history=[];
+  S.activeProfile.history.push({level:lv.id,levelName:lv.name,stars:S.stars,total:total,pct:pct,date:new Date().toLocaleDateString('ms-MY')});
+
+  // Badges
+  S.newBadges=[];
+  var earned=S.activeProfile.badges||[];
+  function tryBadge(id){ if(!earned.includes(id)){ earned.push(id); S.newBadges.push(id); } }
+  if (S.stars>=1) tryBadge('first_star');
+  if (pct===100) tryBadge('perfect');
+  if (pct>=60) tryBadge(lv.id+'_done');
+  var totalStars=S.activeProfile.history.reduce(function(a,h){ return a+(h.stars||0); },0);
+  if (totalStars>=30) tryBadge('star30');
+  var doneLevels=['L1_done','L2_done','L3_done','L4_done','L5_done','L6_done'];
+  if (doneLevels.every(function(b){ return earned.includes(b); })) tryBadge('all_done');
+  if (S.consec>=5) tryBadge('streak5');
+  if (S.lives===1 && pct>=60) tryBadge('comeback');
+  S.activeProfile.badges=earned;
+  saveProfiles();
+
+  // Leaderboard
+  S.leaderboard.push({name:S.activeProfile.name,avatar:S.activeProfile.avatar,level:lv.name,stars:S.stars,total:total,pct:pct});
+  S.leaderboard.sort(function(a,b){ return b.pct-a.pct||b.stars-a.stars; });
+  S.leaderboard=S.leaderboard.slice(0,20);
+  localStorage.setItem('ea_lb',JSON.stringify(S.leaderboard));
+
+  // Fill result
+  document.getElementById('res-trophy').textContent=pct===100?'🏆':pct>=80?'🥇':pct>=60?'🥈':'📚';
+  document.getElementById('res-name').textContent=(S.activeProfile.avatar||'🦊')+' '+S.activeProfile.name;
+  document.getElementById('res-level').textContent=lv.icon+' '+lv.name+' · '+lv.age;
+  document.getElementById('res-score').textContent=S.stars+'/'+total;
+  document.getElementById('res-stars-n').textContent=S.stars+' ⭐';
+  document.getElementById('res-pct').textContent=pct+'%';
+  var gEl=document.getElementById('res-grade');
+  gEl.textContent=grade.label; gEl.style.background=grade.bg; gEl.style.color=grade.fg;
+  var st=''; for(var i=0;i<total;i++) st+=i<S.stars?'⭐':'☆';
+  document.getElementById('res-star-track').textContent=st;
+  document.getElementById('res-msg').textContent=grade.msg;
+
+  var nbw=document.getElementById('new-badges-wrap');
+  if (S.newBadges.length) {
+    nbw.style.display='block';
+    document.getElementById('new-badges-list').innerHTML=S.newBadges.map(function(bid){
+      var b=ALL_BADGES.find(function(x){ return x.id===bid; });
+      return b?'<div class="badge-item earned"><span class="badge-icon">'+b.icon+'</span><span class="badge-name">'+b.name+'</span></div>':'';
+    }).join('');
+  } else nbw.style.display='none';
+
+  renderLB('lb-result');
+  spawnConfetti(pct);
+  showPage('pg-result');
+}
+
+// ============================================================
+// LEADERBOARD
+// ============================================================
+function renderLB(elId) {
+  var el=document.getElementById(elId); if(!el) return;
+  if (!S.leaderboard.length) { el.innerHTML='<div class="empty-state">No scores yet. Be the first!</div>'; return; }
+  var medals=['🥇','🥈','🥉'];
+  el.innerHTML=S.leaderboard.slice(0,8).map(function(r,i){
+    var isMe=S.activeProfile&&r.name===S.activeProfile.name;
+    return '<div class="lb-row" style="'+(isMe?'background:#F5F3FF;border-radius:8px;margin:0 -4px;padding:9px 4px;':'')+'">' +
+      '<span class="lb-rank">'+(medals[i]||(i+1)+'.')+'</span>'+
+      '<span class="lb-name">'+(r.avatar||'')+' '+r.name+'<span style="font-size:11px;color:var(--mid);font-weight:600;"> · '+r.level+'</span></span>'+
+      '<span class="lb-sc">⭐ '+r.stars+'</span>'+
+    '</div>';
+  }).join('');
+}
+
+// ============================================================
+// CONFETTI
+// ============================================================
+function spawnConfetti(pct) {
+  if (pct<50) return;
+  var layer=document.getElementById('confetti-layer'); layer.innerHTML='';
+  var cols=['#FF6B6B','#FF8E53','#FFC300','#4CAF50','#2196F3','#9C27B0'];
+  for (var i=0;i<24;i++) {
+    var p=document.createElement('div'); p.className='cp';
+    p.style.cssText='left:'+(Math.random()*96)+'%;background:'+cols[i%6]+';border-radius:'+(Math.random()>.5?'50%':'2px')+';animation-delay:'+(Math.random()*.9)+'s;animation-duration:'+(.7+Math.random()*.6)+'s;';
+    layer.appendChild(p);
+  }
+}
+
+// ============================================================
+// GRADE / UTILS
+// ============================================================
+function getGrade(pct) {
+  if (pct===100) return {label:'A+ 🌟',bg:'#fffbeb',fg:'#92400E',msg:'"Perfect score! You are an English superstar!"'};
+  if (pct>=80)  return {label:'A 🏆', bg:'#f0fff4',fg:'#065F46',msg:'"Excellent! You are really great at English!"'};
+  if (pct>=60)  return {label:'B 👍', bg:'#eff6ff',fg:'#1e40af',msg:'"Good job! Keep practising and you will be amazing!"'};
+  if (pct>=40)  return {label:'C 💪', bg:'#f5f3ff',fg:'#3730a3',msg:'"Keep going! Review your notes and try again!"'};
+  return {label:'D 📚',bg:'#fff1f2',fg:'#9f1239',msg:'"Don\'t give up! Every mistake is a chance to learn!"'};
+}
+function retryLevel() {
+  S.idx=0; S.stars=0; S.lives=3; S.consec=0;
+  S.questions=shuffle(QUESTIONS[S.activeLevel.id].slice()).slice(0,Math.min(30,QUESTIONS[S.activeLevel.id].length));
+  S.matchSel=null; S.matchMatched=[]; S.reorderPlaced=[]; S.reorderBank=[];
+  showPage('pg-quiz'); renderQ();
+}
+function shuffle(arr) {
+  for(var i=arr.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
+  return arr;
+}
+function showToast(msg) {
+  var t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); },2800);
+}
+</script>
+</body>
+</html>
